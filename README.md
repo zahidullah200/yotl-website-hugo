@@ -35,7 +35,8 @@ Open http://localhost:1313. Placeholder items show a yellow badge.
 | `assets/css/main.css` | Styles; the THEME block at the top holds the colours |
 | `static/` | Logo, favicon, JavaScript (menu, map, 3D tower) and three.js |
 | `check.ps1` | Pre-launch helper (PowerShell) |
-| `.github/workflows/hugo.yml` | Builds and publishes to GitHub Pages; never publishes while placeholders remain |
+| `.github/workflows/hugo.yml` | On every push, publishes the **preview** (with Placeholder badges, hidden from search engines) to GitHub Pages for review |
+| `.github/workflows/deploy-production.yml` | Launch day only, run by hand: publishes the final site; never publishes while placeholders remain |
 
 ## Pre-launch check
 

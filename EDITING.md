@@ -348,10 +348,20 @@ You can also run the build directly with `hugo` (same check, same result).
 **Before the first launch**, open `hugo.toml` and set `baseURL` to the real
 web address, for example `baseURL = "https://www.yotl.af/"`.
 
-**Publishing with GitHub Pages** (like Headstream): the file
-`.github/workflows/hugo.yml` builds and publishes the site every time you
-push to the `main` branch on GitHub. If any placeholder remains, the build
-fails and nothing is published.
+**Publishing with GitHub Pages** (like Headstream). There are two workflows in
+`.github/workflows/`:
+
+- `hugo.yml` ("Deploy PREVIEW site to Pages") runs every time you push to the
+  `main` branch. It publishes the **preview** for the customer to review, at
+  https://zahidullah200.github.io/yotl-website-hugo/ : placeholders show yellow
+  badges, a "Preview build" banner sits at the top, and search engines are told
+  not to list it. Wait 1 to 2 minutes after pushing, then reload the page.
+- `deploy-production.yml` ("Deploy FINAL site (production)") is for launch
+  day only. It never runs by itself: on GitHub open **Actions**, choose it, and
+  press **Run workflow**. If any placeholder remains, the build fails and
+  nothing is published. After the launch, stop the preview from replacing the
+  final site: in `hugo.yml` delete the two lines `push:` and
+  `branches: ["main"]`.
 
 **A preview copy** for others to review, with badges and the review box shown
 and hidden from search engines:
