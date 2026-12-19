@@ -1,0 +1,84 @@
+# COVERAGE MAP: service area, legend and markers (item A).
+# Used on: the Coverage page.
+# The province shapes are in data/afghanistan_provinces.yaml (do not edit).
+#
+# MARKERS: each item under "markers" puts one dot on one province.
+#   The list is empty for now: there are no verified projects yet.
+#   To add a marker, replace "markers: []" with a list like this example
+#   (remove the # at the start of each line, keep the spaces):
+#
+#   markers:
+#     - type: verified
+#       province: kabul
+#       label: Kabul
+#
+#   - "type" is one of the ids under marker_types below (usually verified).
+#   - "province" says where the dot goes; it is placed in the middle of the
+#     province automatically. Province names you can use:
+#     badakhshan, badghis, baghlan, balkh, bamyan, daykundi, farah, faryab,
+#     ghazni, ghor, helmand, herat, jowzjan, kabul, kandahar, kapisa, khost,
+#     kunar, kunduz, laghman, logar, maidan-wardak, nangarhar, nimruz, nuristan,
+#     paktia, paktika, panjshir, parwan, samangan, sar-e-pol, takhar, uruzgan,
+#     zabul
+#   - "label" is the name shown in the list under the map.
+#   - Add "dummy: true" to a marker that is not confirmed yet: it then shows a
+#     Placeholder badge and blocks the live build until approved.
+#   Only add verified markers for real, documented projects.
+#
+# HOW TO EDIT (read this first)
+#   - Only change the text AFTER the colon. Never change the word before it.
+#   - Keep the spaces at the start of each line exactly as they are.
+#     YAML uses those spaces to know what belongs together. Use spaces, never Tab.
+#   - A line that starts with a dash "- " is one item in a list. To add an item,
+#     copy a whole item (every line of it) and paste it below, then edit it.
+#   - If your text contains a colon ":" or starts with a quote or a symbol,
+#     put the whole text in double quotes: text: "Note: like this"
+#   - Lines starting with # are notes for you. The website ignores them.
+#   - Save the file. The page reloads by itself while "hugo server" is running.
+#   - "dummy: true" means the item is a PLACEHOLDER (not approved yet). It shows a
+#     yellow "Placeholder" badge in the preview and blocks the live build. When the
+#     text is approved, change it to "dummy: false". "needs_approval: true" works the same.
+
+# SERVICE AREA: confirmed by the owner (19 December 2026): all of Afghanistan.
+# Every province on the map gets a light tint and this legend entry.
+#   legend_label and legend_text: the first line of the legend.
+#   panel_text: the line shown when someone selects any province.
+# Say "service area", not network coverage, and do not claim completed work.
+service_area:
+  legend_label: Service area
+  legend_text: all of Afghanistan (34 provinces)
+  panel_text: "Within YOTL's service area."
+
+# HUB AND CONNECTIONS: a decorative illustration of reach across the country.
+# A hub marker sits on one province, with a curved line from it to every other
+# province and small lights moving along the lines. It is NOT a map of real
+# network links, fibre routes or sites (the caption says so).
+#   show: true to show it, false to hide it.
+#   hub: the province at the centre (any province name from the list above).
+#   legend_label: its line in the legend.
+connections:
+  show: true
+  hub: kabul
+  legend_label: Kabul hub and province connections (illustration)
+
+# Legend entries. "id" links a marker's "type" to its legend entry: do not change ids.
+# A legend entry only appears while at least one marker uses it. The exception is
+# an entry with "empty_label" (Verified project), which always shows, with
+# "None yet" while it has no markers. "interest" and "planned" are kept here so
+# they can be used again later: they reappear as soon as a marker uses them.
+marker_types:
+  - id: verified
+    label: Verified project
+    description: Completed or contracted project with verified documentation.
+    empty_label: None yet
+  - id: interest
+    label: Area of business interest
+    description: Area where YOTL may seek opportunities.
+  - id: planned
+    label: Planned
+    description: Planned activity, subject to operator approval.
+
+# The markers on the map (see the example at the top of this file).
+# The 10 random placeholder dots were removed on 19 December 2026 at the
+# owner's request; the whole country is shown as the service area instead.
+markers: []

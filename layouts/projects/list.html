@@ -1,0 +1,30 @@
+{{ define "main" }}
+{{- /* Projects page. Text and cards: content/projects/_index.md. */ -}}
+{{ partial "page-hero.html" (dict "page" . "art" "projects") }}
+{{- $p := .Params -}}
+<section class="section">
+  <div class="container">
+    <ul class="project-grid">
+      {{ range $p.projects }}
+      <li class="project-card">
+        <div class="project-art">{{ partial "service-art.html" .picture }}</div>
+        <div class="project-body">
+          <p class="eyebrow">{{ .label }}</p>
+          <h2 class="h3">{{ .title }} {{ partial "ph.html" (dict "on" .dummy) }}</h2>
+          <p>{{ .text }}</p>
+        </div>
+      </li>
+      {{ end }}
+    </ul>
+    {{ with $p.note }}<p class="muted center-note">{{ . }}</p>{{ end }}
+  </div>
+</section>
+{{ with $p.cta }}
+<section class="section cta">
+  <div class="container cta-inner">
+    <h2>{{ .text }}</h2>
+    <a class="btn btn-primary" href="{{ partial "link.html" .button.link }}">{{ .button.label }}</a>
+  </div>
+</section>
+{{ end }}
+{{ end }}

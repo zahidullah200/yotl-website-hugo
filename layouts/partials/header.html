@@ -1,0 +1,30 @@
+{{- $page := . -}}
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="{{ "" | relURL }}" aria-label="{{ site.Params.name }} home">
+      <img src="{{ partial "link.html" site.Params.logo.file }}" alt="{{ site.Params.name }}" width="{{ site.Params.logo.width }}" height="{{ site.Params.logo.height }}">
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="nav-toggle-bars" aria-hidden="true"></span>
+      <span class="nav-toggle-label">{{ site.Params.menu_button }}</span>
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul class="nav-list">
+      {{ range $i, $item := site.Menus.main }}
+        {{ if .HasChildren }}
+        <li class="has-sub">
+          <button type="button" class="sub-toggle{{ if $page.HasMenuCurrent "main" . }} is-current{{ end }}" aria-expanded="false" aria-controls="sub-{{ add $i 1 }}">{{ .Name }}<svg class="chev" aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+          <ul class="sub-list" id="sub-{{ add $i 1 }}">
+            {{ range .Children }}
+            <li><a href="{{ .URL }}"{{ if $page.IsMenuCurrent "main" . }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+            {{ end }}
+          </ul>
+        </li>
+        {{ else }}
+        <li><a href="{{ .URL }}"{{ if $page.IsMenuCurrent "main" . }} aria-current="page"{{ end }}{{ if .Params.cta }} data-cta{{ end }}>{{ .Name }}</a></li>
+        {{ end }}
+      {{ end }}
+      </ul>
+    </nav>
+  </div>
+</header>

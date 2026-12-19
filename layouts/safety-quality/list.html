@@ -1,0 +1,41 @@
+{{ define "main" }}
+{{- /* Safety and quality. Text: content/safety-quality/_index.md; cards: data/hse.yaml. */ -}}
+{{ partial "page-hero.html" (dict "page" . "art" "safety") }}
+{{- $p := .Params -}}
+<section class="section bg-blueprint">
+  <div class="container">
+    <h2>{{ $p.controls_heading }}</h2>
+    <ul class="card-grid card-grid-tight icon-cards">
+      {{ range hugo.Data.hse.controls }}<li class="card card-accent"><span class="card-icon" aria-hidden="true"><svg><use href="#i-{{ .icon | default "check" }}"/></svg></span><h3>{{ .name }}</h3><p>{{ .text }}</p></li>{{ end }}
+    </ul>
+  </div>
+</section>
+<section class="section section-alt bg-stripes">
+  <div class="container split">
+    <div>
+      <h2>{{ $p.regulatory_heading }}</h2>
+      <p>{{ $p.regulatory_text }}</p>
+      <dl class="org-list">
+        {{ range $p.regulatory }}<dt>{{ .name }}</dt><dd>{{ .text }}</dd>{{ end }}
+      </dl>
+    </div>
+    <div>
+      <h2>{{ $p.documents_heading }}</h2>
+      <p>{{ $p.documents_text }}</p>
+      <table class="doc-table">
+        <caption class="visually-hidden">{{ $p.documents_table.caption }}</caption>
+        <thead><tr><th scope="col">{{ $p.documents_table.column_document }}</th><th scope="col">{{ $p.documents_table.column_when }}</th></tr></thead>
+        <tbody>
+          {{ range $p.documents }}<tr><td>{{ .name }}</td><td>{{ .when }}</td></tr>{{ end }}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="container prose">
+    <h2>{{ $p.verification.heading }}</h2>
+    <p>{{ $p.verification.text }}</p>
+  </div>
+</section>
+{{ end }}

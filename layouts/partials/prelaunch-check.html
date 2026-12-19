@@ -1,0 +1,23 @@
+{{- /* PRE-LAUNCH CHECK. Runs once per build (from the home page).
+       In the production build (plain "hugo", or "hugo --environment production")
+       it STOPS the build with a list of every placeholder still marked
+       dummy: true or needs_approval: true, and of any live text using the word
+       "international". In "hugo server" and the preview build it does nothing:
+       placeholders show as yellow badges instead. */ -}}
+{{- if eq hugo.Environment "production" -}}
+  {{- $problems := slice -}}
+  {{- range $file, $content := hugo.Data -}}
+    {{- $live := ne $file "afghanistan_provinces" -}}
+    {{- $problems = $problems | append (partial "check/walk.html" (dict "node" $content "path" (printf "data/%s.yaml" $file) "live" $live)) -}}
+  {{- end -}}
+  {{- $pages := site.Pages | append (site.GetPage "/not-found") -}}
+  {{- range $pg := $pages -}}
+    {{- with .File -}}
+      {{- $problems = $problems | append (partial "check/walk.html" (dict "node" $pg.Params "path" (printf "content/%s" .Path) "live" true)) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $problems = $problems | append (partial "check/walk.html" (dict "node" site.Params "path" "hugo.toml [params]" "live" true)) -}}
+  {{- if $problems -}}
+    {{- errorf "\n\nPRE-LAUNCH CHECK FAILED: %d item(s) must be approved or replaced before going live.\n  - %s\n\nApprove an item by changing dummy: true to dummy: false (see EDITING.md).\nTo look at the site with these items, use: hugo server\n" (len $problems) (delimit $problems "\n  - ") -}}
+  {{- end -}}
+{{- end -}}

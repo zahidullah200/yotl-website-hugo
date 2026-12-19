@@ -1,0 +1,30 @@
+{{ define "main" }}
+{{- /* Services page. Text: content/services/_index.md; services: data/services.yaml. */ -}}
+{{ partial "page-hero.html" (dict "page" . "art" "services") }}
+{{- $p := .Params -}}
+<section class="section">
+  <div class="container">
+    <div class="notice">
+      <p>{{ $p.notice }}</p>
+    </div>
+    <div class="service-list">
+      {{ range hugo.Data.services.services }}
+      <article class="service" id="{{ .id }}">
+        {{ partial "service-art.html" .picture }}
+        <div>
+          <h2>{{ .name }}</h2>
+          <p>{{ .summary }}</p>
+          <p class="control"><strong>{{ $p.control_label }}</strong> {{ .control }}</p>
+        </div>
+      </article>
+      {{ end }}
+    </div>
+  </div>
+</section>
+<section class="section cta">
+  <div class="container cta-inner">
+    <div><h2>{{ $p.cta.heading }}</h2><p>{{ $p.cta.text }}</p></div>
+    <a class="btn btn-primary" href="{{ partial "link.html" $p.cta.button.link }}">{{ $p.cta.button.label }}</a>
+  </div>
+</section>
+{{ end }}

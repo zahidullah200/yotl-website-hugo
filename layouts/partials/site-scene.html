@@ -1,0 +1,193 @@
+{{/* Home page illustrated band: a stylised, generic telecom site with three small
+   masts on the mountain tops. Hand-drawn inline SVG, decorative only (aria-hidden).
+   Not a real site or network.
+   When the band scrolls into view, every piece is built step by step: a crane lowers
+   the tower sections, antennas and dish, then the equipment and the mountain masts
+   are built. The timing is in assets/css/main.css (MOTION SPEED block,
+   --scene-build-seconds). Without JavaScript, or for visitors who prefer reduced
+   motion, the finished drawing is shown straight away (and the crane never appears).
+   This file is generated; editors never need to change it. */}}
+<div class="site-scene" aria-hidden="true" data-pulse-at="0.95" data-dots-at="0.96">
+<svg viewBox="0 -70 1200 410" preserveAspectRatio="xMidYMax slice" focusable="false">
+  <defs>
+    <linearGradient id="ss-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dbe7f8"/><stop offset="1" stop-color="#f4f7fc"/></linearGradient>
+    <linearGradient id="ss-panel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a68cc"/><stop offset="1" stop-color="#0f2f6b"/></linearGradient>
+    <pattern id="ss-mesh" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 0l8 8M8 0 0 8" stroke="#8ea6cc" stroke-width=".6"/></pattern>
+    <clipPath id="ss-solar1"><path d="M1004 270l14-44h64l-14 44z"/></clipPath>
+    <clipPath id="ss-solar2"><path d="M1092 270l14-44h64l-14 44z"/></clipPath>
+  </defs>
+  <!-- 1. sky, sun and clouds -->
+  <rect class="sb fx-fade" style="--at:0;--dur:0.04" y="-70" width="1200" height="410" fill="url(#ss-sky)"/>
+  <g class="sb fx-fade" style="--at:0.015;--dur:0.045"><circle cx="1120" cy="70" r="20" fill="#ffd8b8"/><circle cx="1120" cy="70" r="12" fill="#f8a868"/></g>
+  <g class="sb fx-fade" style="--at:0.02;--dur:0.06"><g class="scene-clouds" fill="#fff" opacity=".9"><ellipse cx="180" cy="70" rx="60" ry="14"/><ellipse cx="220" cy="60" rx="38" ry="14"/><ellipse cx="930" cy="52" rx="70" ry="13"/><ellipse cx="980" cy="44" rx="40" ry="12"/></g></g>
+  <!-- 2. mountains, back to front, then snow caps -->
+  <path class="sb fx-rise" style="--at:0.04;--dur:0.07" d="M0 230 90 150l60 40 90-90 110 100 70-50 120 90 90-70 110 80 100-110 120 120 90-60 150 110V340H0z" fill="#c8d7ef"/>
+  <path class="sb fx-fade" style="--at:0.095;--dur:0.03" d="M240 100l-22 22 14-4 8 8 10-12 14 6zM840 140l-17 19 11-4 6 6 8-10 9 5z" fill="#fff" opacity=".85"/>
+  <!-- small lattice masts on the peaks, each built like a mini tower after the main one -->
+  <g class="mast" stroke="#5d77a8" fill="none" stroke-linecap="round">
+    <path class="sb fx-draw" style="--at:0.71;--dur:0.025" pathLength="1" d="M233 104L238 58M247 104L242 58" stroke-width="2"/>
+    <path class="sb fx-draw" style="--at:0.732;--dur:0.013" pathLength="1" d="M233 104L245.75 92.5M247 104L234.25 92.5M234.25 92.5H245.75" stroke-width="1"/>
+    <path class="sb fx-draw" style="--at:0.738;--dur:0.013" pathLength="1" d="M234.25 92.5L244.5 81M245.75 92.5L235.5 81M235.5 81H244.5" stroke-width="1"/>
+    <path class="sb fx-draw" style="--at:0.744;--dur:0.013" pathLength="1" d="M235.5 81L243.25 69.5M244.5 81L236.75 69.5M236.75 69.5H243.25" stroke-width="1"/>
+    <path class="sb fx-draw" style="--at:0.75;--dur:0.013" pathLength="1" d="M236.75 69.5L242 58M243.25 69.5L238 58M238 58H242" stroke-width="1"/>
+    <path class="sb fx-grow" style="--at:0.757;--dur:0.013" d="M240 58v-8" stroke-width="1.6"/>
+    <rect class="sb fx-lower" style="--at:0.765;--dur:0.017;--drop:10px" x="234" y="61" width="3" height="9" rx="1" fill="#fff" stroke-width="1"/>
+    <rect class="sb fx-lower" style="--at:0.772;--dur:0.017;--drop:10px" x="243" y="61" width="3" height="9" rx="1" fill="#fff" stroke-width="1"/>
+    <g class="sb fx-glow" style="--at:0.785;--dur:0.03"><circle class="mast-beacon" style="--blink-delay:0s" cx="240" cy="48" r="3" fill="#f47b20" stroke="none"/></g>
+  </g>
+  <g class="mast" stroke="#5d77a8" fill="none" stroke-linecap="round">
+    <path class="sb fx-draw" style="--at:0.77;--dur:0.025" pathLength="1" d="M413 153L418 113M427 153L422 113" stroke-width="2"/>
+    <path class="sb fx-draw" style="--at:0.792;--dur:0.013" pathLength="1" d="M413 153L425.75 143M427 153L414.25 143M414.25 143H425.75" stroke-width="1"/>
+    <path class="sb fx-draw" style="--at:0.798;--dur:0.013" pathLength="1" d="M414.25 143L424.5 133M425.75 143L415.5 133M415.5 133H424.5" stroke-width="1"/>
+    <path class="sb fx-draw" style="--at:0.804;--dur:0.013" pathLength="1" d="M415.5 133L423.25 123M424.5 133L416.75 123M416.75 123H423.25" stroke-width="1"/>
+    <path class="sb fx-draw" style="--at:0.81;--dur:0.013" pathLength="1" d="M416.75 123L422 113M423.25 123L418 113M418 113H422" stroke-width="1"/>
+    <path class="sb fx-grow" style="--at:0.818;--dur:0.013" d="M420 113v-8" stroke-width="1.6"/>
+    <rect class="sb fx-lower" style="--at:0.825;--dur:0.017;--drop:10px" x="414" y="116" width="3" height="9" rx="1" fill="#fff" stroke-width="1"/>
+    <rect class="sb fx-lower" style="--at:0.832;--dur:0.017;--drop:10px" x="423" y="116" width="3" height="9" rx="1" fill="#fff" stroke-width="1"/>
+    <g class="sb fx-glow" style="--at:0.845;--dur:0.03"><circle class="mast-beacon" style="--blink-delay:1.3s" cx="420" cy="103" r="3" fill="#f47b20" stroke="none"/></g>
+  </g>
+  <g class="mast" stroke="#5d77a8" fill="none" stroke-linecap="round">
+    <path class="sb fx-draw" style="--at:0.83;--dur:0.025" pathLength="1" d="M833 143L838 99M847 143L842 99" stroke-width="2"/>
+    <path class="sb fx-draw" style="--at:0.853;--dur:0.013" pathLength="1" d="M833 143L845.75 132M847 143L834.25 132M834.25 132H845.75" stroke-width="1"/>
+    <path class="sb fx-draw" style="--at:0.859;--dur:0.013" pathLength="1" d="M834.25 132L844.5 121M845.75 132L835.5 121M835.5 121H844.5" stroke-width="1"/>
+    <path class="sb fx-draw" style="--at:0.864;--dur:0.013" pathLength="1" d="M835.5 121L843.25 110M844.5 121L836.75 110M836.75 110H843.25" stroke-width="1"/>
+    <path class="sb fx-draw" style="--at:0.871;--dur:0.013" pathLength="1" d="M836.75 110L842 99M843.25 110L838 99M838 99H842" stroke-width="1"/>
+    <path class="sb fx-grow" style="--at:0.878;--dur:0.013" d="M840 99v-8" stroke-width="1.6"/>
+    <rect class="sb fx-lower" style="--at:0.885;--dur:0.017;--drop:10px" x="834" y="102" width="3" height="9" rx="1" fill="#fff" stroke-width="1"/>
+    <rect class="sb fx-lower" style="--at:0.893;--dur:0.017;--drop:10px" x="843" y="102" width="3" height="9" rx="1" fill="#fff" stroke-width="1"/>
+    <g class="sb fx-glow" style="--at:0.905;--dur:0.03"><circle class="mast-beacon" style="--blink-delay:2.6s" cx="840" cy="89" r="3" fill="#f47b20" stroke="none"/></g>
+  </g>
+  <!-- microwave links from the main tower to the mountain masts -->
+  <g fill="none" stroke="#f47b20" stroke-width="1.4" stroke-dasharray="5 6" opacity=".55" stroke-linecap="round">
+    <path id="ss-link1" class="sb fx-fade" style="--at:0.9;--dur:0.045" d="M666 112Q453 8.96 240 54"/>
+    <path id="ss-link2" class="sb fx-fade" style="--at:0.915;--dur:0.045" d="M666 112Q543 71.16 420 109"/>
+    <path id="ss-link3" class="sb fx-fade" style="--at:0.93;--dur:0.045" d="M666 112Q753 60.04 840 95"/>
+  </g>
+  <path class="sb fx-rise" style="--at:0.07;--dur:0.07" d="M0 268c120-40 260-60 400-34s210 20 330-6 260-28 470 4V340H0z" fill="#a9c0e6"/>
+  <!-- 3. ground and access road -->
+  <path class="sb fx-fade" style="--at:0.12;--dur:0.04" d="M0 282c200-14 420-18 640-12s420 6 560-4V340H0z" fill="#e4ebf6"/>
+  <path class="sb fx-wipe" style="--at:0.14;--dur:0.06" d="M0 330c160-6 300-22 420-38s150-20 210-22h40c-40 4-110 14-180 28S220 336 120 340H0z" fill="#c3cfe2"/>
+  <path class="sb fx-wipe" style="--at:0.17;--dur:0.05" d="M40 330c120-8 250-22 360-38s160-18 220-20" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="10 10" opacity=".8"/>
+  <!-- 4. compound fence: posts one by one, then rails, then mesh -->
+  <rect class="sb fx-fade" style="--at:0.185;--dur:0.025" x="540" y="270" width="440" height="6" fill="#bfcbe0"/>
+  <rect class="sb fx-fade" style="--at:0.28;--dur:0.035" x="540" y="232" width="440" height="40" fill="url(#ss-mesh)" opacity=".7"/>
+  <g stroke="#55627a" stroke-width="2">
+    <path class="sb fx-draw" style="--at:0.26;--dur:0.035" pathLength="1" d="M540 232h440M540 272h440"/>
+    <path class="sb fx-grow" style="--at:0.19;--dur:0.017" d="M540 228v44"/>
+    <path class="sb fx-grow" style="--at:0.196;--dur:0.017" d="M580 228v44"/>
+    <path class="sb fx-grow" style="--at:0.202;--dur:0.017" d="M620 228v44"/>
+    <path class="sb fx-grow" style="--at:0.208;--dur:0.017" d="M660 228v44"/>
+    <path class="sb fx-grow" style="--at:0.214;--dur:0.017" d="M700 228v44"/>
+    <path class="sb fx-grow" style="--at:0.22;--dur:0.017" d="M740 228v44"/>
+    <path class="sb fx-grow" style="--at:0.226;--dur:0.017" d="M780 228v44"/>
+    <path class="sb fx-grow" style="--at:0.232;--dur:0.017" d="M820 228v44"/>
+    <path class="sb fx-grow" style="--at:0.238;--dur:0.017" d="M860 228v44"/>
+    <path class="sb fx-grow" style="--at:0.244;--dur:0.017" d="M900 228v44"/>
+    <path class="sb fx-grow" style="--at:0.25;--dur:0.017" d="M940 228v44"/>
+    <path class="sb fx-grow" style="--at:0.256;--dur:0.017" d="M980 228v44"/>
+  </g>
+  <!-- 5. main lattice tower: the crane lowers each section, bracing follows -->
+  <g stroke="#0f2f6b" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <path class="sb fx-lower" style="--at:0.345;--dur:0.016;--drop:40px" d="M598 272L600.973 248M682 272L679.027 248"/>
+    <path class="sb fx-lower" style="--at:0.366;--dur:0.016;--drop:40px" d="M600.973 248L604.195 222M679.027 248L675.805 222"/>
+    <path class="sb fx-lower" style="--at:0.387;--dur:0.016;--drop:40px" d="M604.195 222L607.416 196M675.805 222L672.584 196"/>
+    <path class="sb fx-lower" style="--at:0.408;--dur:0.016;--drop:40px" d="M607.416 196L610.637 170M672.584 196L669.363 170"/>
+    <path class="sb fx-lower" style="--at:0.429;--dur:0.016;--drop:40px" d="M610.637 170L613.858 144M669.363 170L666.142 144"/>
+    <path class="sb fx-lower" style="--at:0.45;--dur:0.016;--drop:40px" d="M613.858 144L617.08 118M666.142 144L662.92 118"/>
+    <path class="sb fx-lower" style="--at:0.471;--dur:0.016;--drop:40px" d="M617.08 118L620.301 92M662.92 118L659.699 92"/>
+    <path class="sb fx-lower" style="--at:0.492;--dur:0.016;--drop:40px" d="M620.301 92L623.274 68M659.699 92L656.726 68"/>
+    <path class="sb fx-lower" style="--at:0.513;--dur:0.016;--drop:40px" d="M623.274 68L626 46M656.726 68L654 46"/>
+    <path class="sb fx-draw" style="--at:0.382;--dur:0.013" pathLength="1" d="M601 248h78"/>
+    <path class="sb fx-draw" style="--at:0.386;--dur:0.015" pathLength="1" d="M601 248l72-26M679 248l-72-26" stroke-width="1.6" opacity=".85"/>
+    <path class="sb fx-draw" style="--at:0.403;--dur:0.013" pathLength="1" d="M604 222h72"/>
+    <path class="sb fx-draw" style="--at:0.407;--dur:0.015" pathLength="1" d="M604 222l66-26M676 222l-66-26" stroke-width="1.6" opacity=".85"/>
+    <path class="sb fx-draw" style="--at:0.424;--dur:0.013" pathLength="1" d="M607 196h66"/>
+    <path class="sb fx-draw" style="--at:0.428;--dur:0.015" pathLength="1" d="M607 196l59-26M673 196l-59-26" stroke-width="1.6" opacity=".85"/>
+    <path class="sb fx-draw" style="--at:0.445;--dur:0.013" pathLength="1" d="M611 170h58"/>
+    <path class="sb fx-draw" style="--at:0.449;--dur:0.015" pathLength="1" d="M611 170l52-26M669 170l-52-26" stroke-width="1.6" opacity=".85"/>
+    <path class="sb fx-draw" style="--at:0.466;--dur:0.013" pathLength="1" d="M614 144h52"/>
+    <path class="sb fx-draw" style="--at:0.47;--dur:0.015" pathLength="1" d="M614 144l46-26M666 144l-46-26" stroke-width="1.6" opacity=".85"/>
+    <path class="sb fx-draw" style="--at:0.487;--dur:0.013" pathLength="1" d="M617 118h46"/>
+    <path class="sb fx-draw" style="--at:0.491;--dur:0.015" pathLength="1" d="M617 118l40-26M663 118l-40-26" stroke-width="1.6" opacity=".85"/>
+    <path class="sb fx-draw" style="--at:0.508;--dur:0.013" pathLength="1" d="M621 92h38"/>
+    <path class="sb fx-draw" style="--at:0.512;--dur:0.015" pathLength="1" d="M621 92l34-24M659 92l-34-24" stroke-width="1.6" opacity=".85"/>
+    <path class="sb fx-draw" style="--at:0.529;--dur:0.013" pathLength="1" d="M623 68h34"/>
+    <path class="sb fx-draw" style="--at:0.535;--dur:0.015" pathLength="1" d="M626 46h28"/>
+    <path class="sb fx-grow" style="--at:0.55;--dur:0.015" d="M640 46V22"/>
+  </g>
+  <!-- antenna panels and microwave dish, lifted on one at a time -->
+  <g fill="#fff" stroke="#0f2f6b" stroke-width="2"><rect class="sb fx-lower" style="--at:0.565;--dur:0.015;--drop:45px" x="612" y="50" width="9" height="30" rx="2"/><rect class="sb fx-lower" style="--at:0.59;--dur:0.015;--drop:45px" x="636" y="52" width="9" height="30" rx="2"/><rect class="sb fx-lower" style="--at:0.615;--dur:0.015;--drop:45px" x="659" y="50" width="9" height="30" rx="2"/></g>
+  <g class="sb fx-lower" style="--at:0.645;--dur:0.015;--drop:50px"><circle cx="666" cy="112" r="10" fill="#fff" stroke="#0f2f6b" stroke-width="2"/><circle cx="666" cy="112" r="3" fill="#0f2f6b"/></g>
+  <!-- feeder cable tray from the tower to the shelter -->
+  <path class="sb fx-wipe" style="--at:0.7;--dur:0.022" d="M660 214h52" stroke="#55627a" stroke-width="4"/>
+  <!-- the crane: drives in, lowers every piece on its hook, then drives away (only shown while building) -->
+  <g class="sb-temp"><g class="sb fx-leave" style="--at:0.7;--dur:0.045"><g class="sb fx-arrive" style="--at:0.3;--dur:0.045">
+    <g stroke="#f47b20" stroke-width="1.6" fill="none" stroke-linejoin="round"><path d="M517.962 257.21L642.962 -48.79M512.038 254.79L637.038 -51.21"/><path d="M517.962 257.21L520.966 232.933L535.82 213.496L538.823 189.218L553.677 169.782L556.68 145.504L571.534 126.067L574.538 101.79L589.391 82.353L592.395 58.076L607.248 38.639L610.252 14.361L625.105 -5.076L628.109 -29.353L642.962 -48.79" stroke-width="1"/></g>
+    <circle cx="640" cy="-50" r="3.5" fill="#0f2f6b"/>
+    <line x1="640" y1="-50" x2="640" y2="-44" stroke="#55627a" stroke-width="1.2">
+      <animate attributeName="x2" values="640;640;640;640;640;640;640;640;640;640;640;640;640;640;640;640;640;640;640;640;616.5;616.5;640.5;640.5;663.5;663.5;666;666;640;640" begin="indefinite" fill="freeze" calcMode="spline" keyTimes="0;0.11;0.149;0.161;0.2;0.212;0.251;0.263;0.302;0.315;0.354;0.366;0.405;0.417;0.456;0.468;0.507;0.52;0.559;0.61;0.646;0.683;0.707;0.744;0.768;0.805;0.841;0.878;0.939;1" keySplines=".45 0 .25 1;.22 .61 .36 1;.45 0 .25 1;.22 .61 .36 1;.45 0 .25 1;.22 .61 .36 1;.45 0 .25 1;.22 .61 .36 1;.45 0 .25 1;.22 .61 .36 1;.45 0 .25 1;.22 .61 .36 1;.45 0 .25 1;.22 .61 .36 1;.45 0 .25 1;.22 .61 .36 1;.45 0 .25 1;.22 .61 .36 1;.45 0 .25 1;.45 0 .25 1;.22 .61 .36 1;.45 0 .25 1;.22 .61 .36 1;.45 0 .25 1;.22 .61 .36 1;.45 0 .25 1;.22 .61 .36 1;.45 0 .25 1;0 0 1 1" data-smil-at="0.3" data-smil-span="0.41" dur="8.2s"/>
+      <animate attributeName="y2" values="-44;194;234;168;208;142;182;116;156;90;130;64;104;38;78;14;54;-8;32;-44;-9;36;-7;38;-9;36;38;88;-54;-54" begin="indefinite" fill="freeze" calcMode="spline" keyTimes="0;0.11;0.149;0.161;0.2;0.212;0.251;0.263;0.302;0.315;0.354;0.366;0.405;0.417;0.456;0.468;0.507;0.52;0.559;0.61;0.646;0.683;0.707;0.744;0.768;0.805;0.841;0.878;0.939;1" keySplines=".45 0 .25 1;.22 .61 .36 1;.45 0 .25 1;.22 .61 .36 1;.45 0 .25 1;.22 .61 .36 1;.45 0 .25 1;.22 .61 .36 1;.45 0 .25 1;.22 .61 .36 1;.45 0 .25 1;.22 .61 .36 1;.45 0 .25 1;.22 .61 .36 1;.45 0 .25 1;.22 .61 .36 1;.45 0 .25 1;.22 .61 .36 1;.45 0 .25 1;.45 0 .25 1;.22 .61 .36 1;.45 0 .25 1;.22 .61 .36 1;.45 0 .25 1;.22 .61 .36 1;.45 0 .25 1;.22 .61 .36 1;.45 0 .25 1;0 0 1 1" data-smil-at="0.3" data-smil-span="0.41" dur="8.2s"/>
+    </line>
+    <g transform="translate(640,-30)">
+      <animateTransform attributeName="transform" type="translate" values="640,-30;640,208;640,248;640,182;640,222;640,156;640,196;640,130;640,170;640,104;640,144;640,78;640,118;640,52;640,92;640,28;640,68;640,6;640,46;640,-30;616.5,5;616.5,50;640.5,7;640.5,52;663.5,5;663.5,50;666,52;666,102;640,-40;640,-40" begin="indefinite" fill="freeze" calcMode="spline" keyTimes="0;0.11;0.149;0.161;0.2;0.212;0.251;0.263;0.302;0.315;0.354;0.366;0.405;0.417;0.456;0.468;0.507;0.52;0.559;0.61;0.646;0.683;0.707;0.744;0.768;0.805;0.841;0.878;0.939;1" keySplines=".45 0 .25 1;.22 .61 .36 1;.45 0 .25 1;.22 .61 .36 1;.45 0 .25 1;.22 .61 .36 1;.45 0 .25 1;.22 .61 .36 1;.45 0 .25 1;.22 .61 .36 1;.45 0 .25 1;.22 .61 .36 1;.45 0 .25 1;.22 .61 .36 1;.45 0 .25 1;.22 .61 .36 1;.45 0 .25 1;.22 .61 .36 1;.45 0 .25 1;.45 0 .25 1;.22 .61 .36 1;.45 0 .25 1;.22 .61 .36 1;.45 0 .25 1;.22 .61 .36 1;.45 0 .25 1;.22 .61 .36 1;.45 0 .25 1;0 0 1 1" data-smil-at="0.3" data-smil-span="0.41" dur="8.2s"/>
+      <rect x="-5" y="-14" width="10" height="8" rx="1.5" fill="#0f2f6b"/>
+      <path d="M0 -6v4a3.5 3.5 0 1 1-3.5 3.5" fill="none" stroke="#f47b20" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <path d="M505 256l30-14" stroke="#0f2f6b" stroke-width="5" stroke-linecap="round"/>
+    <rect x="452" y="256" width="82" height="15" rx="2.5" fill="#0f2f6b"/>
+    <rect x="452" y="243" width="20" height="15" rx="2" fill="#1b56b5" stroke="#0f2f6b" stroke-width="1.5"/>
+    <rect x="456" y="247" width="10" height="6" fill="#dbe7f8"/>
+    <path d="M446 271h96" stroke="#55627a" stroke-width="2"/>
+    <g fill="#55627a"><circle cx="465" cy="273" r="5.5"/><circle cx="497" cy="273" r="5.5"/><circle cx="520" cy="273" r="5.5"/></g>
+    <g fill="#dbe7f8"><circle cx="465" cy="273" r="2"/><circle cx="497" cy="273" r="2"/><circle cx="520" cy="273" r="2"/></g>
+  </g></g></g>
+  <!-- 6. equipment shelter: slab, walls, roof, door, vent -->
+  <rect class="sb fx-grow" style="--at:0.71;--dur:0.017" x="702" y="270" width="132" height="5" rx="1" fill="#bfcbe0"/>
+  <rect class="sb fx-grow" style="--at:0.722;--dur:0.03" x="712" y="200" width="112" height="72" fill="#fff"/>
+  <path class="sb fx-draw" style="--at:0.722;--dur:0.035" pathLength="1" d="M712 272V200h112v72z" fill="none" stroke="#0f2f6b" stroke-width="2.5" stroke-linejoin="round"/>
+  <path class="sb fx-lower" style="--at:0.747;--dur:0.022;--drop:24px" d="M706 200h124l-8-10H714z" fill="#eef3fb" stroke="#0f2f6b" stroke-width="2.5" stroke-linejoin="round"/>
+  <g class="sb fx-fade" style="--at:0.762;--dur:0.02"><rect x="730" y="226" width="26" height="46" fill="#eef3fb" stroke="#0f2f6b" stroke-width="2.5"/><circle cx="751" cy="250" r="2" fill="#0f2f6b"/></g>
+  <g class="sb fx-fade" style="--at:0.772;--dur:0.02"><rect x="778" y="214" width="30" height="20" fill="#dfe7f4" stroke="#0f2f6b" stroke-width="2.5"/><path d="M782 219h22M782 224h22M782 229h22" stroke="#0f2f6b" stroke-width="1.4"/></g>
+  <!-- battery cabinet: frame, shelves, then the bolt lights up -->
+  <rect class="sb fx-grow" style="--at:0.78;--dur:0.022" x="842" y="222" width="38" height="50" rx="3" fill="#1b56b5" stroke="#0f2f6b" stroke-width="2.5"/>
+  <path class="sb fx-draw" style="--at:0.797;--dur:0.022" pathLength="1" d="M850 232h22M850 240h22M850 248h22" stroke="#cfe0fb" stroke-width="2"/>
+  <path class="sb fx-glow" style="--at:0.815;--dur:0.04" d="M859 256l-4 7h6l-4 7" fill="none" stroke="#f47b20" stroke-width="2" stroke-linejoin="round"/>
+  <!-- generator: body, exhaust, fan -->
+  <rect class="sb fx-grow" style="--at:0.8;--dur:0.022" x="894" y="234" width="72" height="38" rx="4" fill="#0f2f6b"/>
+  <path class="sb fx-draw" style="--at:0.818;--dur:0.017" pathLength="1" d="M948 234v-16h8v-6" fill="none" stroke="#55627a" stroke-width="4" stroke-linecap="round"/>
+  <path class="sb fx-draw" style="--at:0.823;--dur:0.02" pathLength="1" d="M902 244h30M902 252h30M902 260h30" stroke="#6f8fc7" stroke-width="2"/>
+  <circle class="sb fx-draw" style="--at:0.83;--dur:0.025" pathLength="1" cx="952" cy="254" r="7" fill="none" stroke="#f47b20" stroke-width="2.5"/>
+  <!-- solar panel 1: stand, panel tilts into place, grid lines, glint -->
+  <path class="sb fx-grow" style="--at:0.835;--dur:0.015" d="M1030 270v10M1066 270v10" stroke="#55627a" stroke-width="3"/>
+  <path class="sb fx-tilt" style="--at:0.847;--dur:0.028" d="M1004 270l14-44h64l-14 44z" fill="url(#ss-panel)" stroke="#0f2f6b" stroke-width="2.5" stroke-linejoin="round"/>
+  <path class="sb fx-draw" style="--at:0.87;--dur:0.022" pathLength="1" d="M1011 248h64M1025 226l-14 44M1046 226l-14 44M1067 226l-14 44" stroke="#8fb3ec" stroke-width="1.2"/>
+  <g clip-path="url(#ss-solar1)"><path class="sb fx-glint" style="--at:0.89;--dur:0.04" d="M998 226h10l-14 44h-10z" fill="#fff" opacity="0"/></g>
+  <!-- solar panel 2: stand, panel tilts into place, grid lines, glint -->
+  <path class="sb fx-grow" style="--at:0.857;--dur:0.015" d="M1118 270v10M1154 270v10" stroke="#55627a" stroke-width="3"/>
+  <path class="sb fx-tilt" style="--at:0.87;--dur:0.028" d="M1092 270l14-44h64l-14 44z" fill="url(#ss-panel)" stroke="#0f2f6b" stroke-width="2.5" stroke-linejoin="round"/>
+  <path class="sb fx-draw" style="--at:0.892;--dur:0.022" pathLength="1" d="M1099 248h64M1113 226l-14 44M1134 226l-14 44M1155 226l-14 44" stroke="#8fb3ec" stroke-width="1.2"/>
+  <g clip-path="url(#ss-solar2)"><path class="sb fx-glint" style="--at:0.912;--dur:0.04" d="M1086 226h10l-14 44h-10z" fill="#fff" opacity="0"/></g>
+  <!-- ground cable to the solar array -->
+  <path class="sb fx-wipe" style="--at:0.88;--dur:0.025" d="M966 272c14 6 28 6 40 0" fill="none" stroke="#55627a" stroke-width="2" stroke-dasharray="4 4"/>
+  <!-- 7. beacon lights, then the signal waves start -->
+  <g class="sb fx-glow" style="--at:0.92;--dur:0.03"><circle cx="640" cy="20" r="6" fill="#f47b20"/></g>
+  <g fill="none" stroke="#f47b20" stroke-width="3" stroke-linecap="round">
+    <path class="scene-pulse" d="M618 4a30 30 0 0 0 0 32M662 4a30 30 0 0 1 0 32"/>
+    <path class="scene-pulse scene-pulse-2" d="M604-6a48 48 0 0 0 0 52M676-6a48 48 0 0 1 0 52"/>
+    <path class="scene-pulse scene-pulse-3" d="M590-16a66 66 0 0 0 0 72M690-16a66 66 0 0 1 0 72"/>
+  </g>
+  <!-- 8. slow lights travelling along the microwave links (started by main.js) -->
+  <circle class="scene-dot" r="3.2" fill="#f47b20" opacity="0">
+    <animateMotion dur="15s" begin="indefinite" repeatCount="indefinite"><mpath href="#ss-link1"/></animateMotion>
+    <animate attributeName="opacity" values="0;.95;.95;0" keyTimes="0;.12;.85;1" dur="15s" begin="indefinite" repeatCount="indefinite"/>
+  </circle>
+  <circle class="scene-dot" r="3.2" fill="#f47b20" opacity="0">
+    <animateMotion dur="17s" begin="indefinite" repeatCount="indefinite"><mpath href="#ss-link2"/></animateMotion>
+    <animate attributeName="opacity" values="0;.95;.95;0" keyTimes="0;.12;.85;1" dur="17s" begin="indefinite" repeatCount="indefinite"/>
+  </circle>
+  <circle class="scene-dot" r="3.2" fill="#f47b20" opacity="0">
+    <animateMotion dur="19s" begin="indefinite" repeatCount="indefinite"><mpath href="#ss-link3"/></animateMotion>
+    <animate attributeName="opacity" values="0;.95;.95;0" keyTimes="0;.12;.85;1" dur="19s" begin="indefinite" repeatCount="indefinite"/>
+  </circle>
+</svg>
+</div>

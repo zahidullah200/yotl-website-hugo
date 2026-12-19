@@ -1,0 +1,72 @@
+{{- /* Coverage map: decorative "hub and connections" illustration.
+       Draws a hub marker at one province (data/map.yaml > connections > hub)
+       and a gentle curved line from it to every other province, with small
+       light dots travelling outwards. Generated from the province data, so
+       nothing here needs editing. It is an illustration of reach, not real
+       network links, routes or sites. Decorative only: aria-hidden and no
+       pointer events, so province selection works underneath.
+       Called with (dict "geo" <provinces data> "cn" <connections settings>). */ -}}
+{{- /* ===== SPEED: Coverage map moving lights (bigger = slower) =====
+       FLOW_SECONDS: time for one light to travel from the hub to a province.
+       FLOW_SPREAD: extra seconds added for some lines, so they do not move together.
+       FLOW_START: seconds before the first lights start (after the lines draw in). */ -}}
+{{- $FLOW_SECONDS := 13.0 -}}
+{{- $FLOW_SPREAD := 1.5 -}}
+{{- $FLOW_START := 6.0 -}}
+{{- $geo := .geo -}}
+{{- $cn := .cn -}}
+{{- with index (where $geo.regions "id" $cn.hub) 0 -}}
+{{- $hub := . -}}
+{{- $hx := float (index $hub.label_at 0) -}}
+{{- $hy := add (float (index $hub.label_at 1)) 3 -}}
+{{- /* Furthest province, used to time the ripple outwards from the hub. */ -}}
+{{- $maxd := 1.0 -}}
+{{- range $geo.regions -}}{{- if ne .id $hub.id -}}
+  {{- $dx := sub (float (index .label_at 0)) $hx -}}
+  {{- $dy := sub (add (float (index .label_at 1)) 5) $hy -}}
+  {{- $dd := math.Sqrt (add (mul $dx $dx) (mul $dy $dy)) -}}
+  {{- if gt $dd $maxd }}{{ $maxd = $dd }}{{ end -}}
+{{- end -}}{{- end -}}
+<g class="net" aria-hidden="true">
+  <defs>
+    <radialGradient id="net-glow">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".35" stop-color="#ffb37a"/>
+      <stop offset=".7" stop-color="#f47b20" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#f47b20" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g class="net-spokes">
+  {{- range $i, $r := $geo.regions }}{{ if ne $r.id $hub.id }}
+    {{- $x := float (index $r.label_at 0) -}}
+    {{- $y := add (float (index $r.label_at 1)) 5 -}}
+    {{- $dx := sub $x $hx -}}{{- $dy := sub $y $hy -}}
+    {{- $dd := math.Sqrt (add (mul $dx $dx) (mul $dy $dy)) -}}
+    {{- /* Control point: the midpoint, pushed sideways for a gentle arc. */ -}}
+    {{- $cx := sub (add $hx (div $dx 2)) (mul $dy 0.16) -}}
+    {{- $cy := add (add $hy (div $dy 2)) (mul $dx 0.16) }}
+    <path id="sp-{{ $r.id }}" class="spoke" data-to="{{ $r.id }}" pathLength="1" style="--d: {{ printf "%.3f" (div $dd $maxd) }}" d="M{{ printf "%.1f" $hx }} {{ printf "%.1f" $hy }}Q{{ printf "%.1f" $cx }} {{ printf "%.1f" $cy }} {{ printf "%.1f" $x }} {{ printf "%.1f" $y }}"/>
+  {{- end }}{{ end }}
+  </g>
+  <g class="net-nodes">
+  {{- range $geo.regions }}{{ if ne .id $hub.id }}
+    <circle class="net-node" data-to="{{ .id }}" cx="{{ index .label_at 0 }}" cy="{{ add (index .label_at 1) 5 }}" r="2.6"/>
+  {{- end }}{{ end }}
+  </g>
+  <g class="net-flows">
+  {{- range $i, $r := $geo.regions }}{{ if ne $r.id $hub.id }}
+    {{- $dur := add $FLOW_SECONDS (mul (float (mod $i 5)) $FLOW_SPREAD) -}}
+    {{- $begin := add $FLOW_START (mul (div (float (mod (mul $i 7) 40)) 40) $FLOW_SECONDS) }}
+    <circle class="flow{{ if eq (mod $i 3) 0 }} flow-keep{{ end }}" r="4.2" fill="url(#net-glow)" opacity="0">
+      <animateMotion dur="{{ printf "%.2f" $dur }}s" begin="{{ printf "%.1f" $begin }}s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines=".4 0 .6 1"><mpath href="#sp-{{ $r.id }}"/></animateMotion>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.2;.75;1" calcMode="spline" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1" dur="{{ printf "%.2f" $dur }}s" begin="{{ printf "%.1f" $begin }}s" repeatCount="indefinite"/>
+    </circle>
+  {{- end }}{{ end }}
+  </g>
+  <g class="net-hub">
+    <circle class="hub-halo pulse" cx="{{ $hx }}" cy="{{ $hy }}" r="17"/>
+    <circle class="hub-ring" cx="{{ $hx }}" cy="{{ $hy }}" r="10.5"/>
+    <circle class="hub-core" cx="{{ $hx }}" cy="{{ $hy }}" r="6.5"/>
+  </g>
+</g>
+{{- end -}}

@@ -1,0 +1,6 @@
+{{- /* Yellow "Placeholder" badge. Shown under hugo server and in the preview
+       environment, never in the production build.
+       Use: partial "ph.html" (dict "on" .dummy "label" "Placeholder tagline") */ -}}
+{{- if and .on (ne hugo.Environment "production") -}}
+<span class="ph-badge" title="Dummy content: replace before launch">{{ .label | default "Placeholder" }}</span>
+{{- end -}}

@@ -1,0 +1,38 @@
+# BRAND TEXT: tagline and signature block (item C).
+# Used on: the home page (top) and the footer of every page.
+# Every entry is a placeholder until approved.
+#
+# HOW TO EDIT (read this first)
+#   - Only change the text AFTER the colon. Never change the word before it.
+#   - Keep the spaces at the start of each line exactly as they are.
+#     YAML uses those spaces to know what belongs together. Use spaces, never Tab.
+#   - A line that starts with a dash "- " is one item in a list. To add an item,
+#     copy a whole item (every line of it) and paste it below, then edit it.
+#   - If your text contains a colon ":" or starts with a quote or a symbol,
+#     put the whole text in double quotes: text: "Note: like this"
+#   - Lines starting with # are notes for you. The website ignores them.
+#   - Save the file. The page reloads by itself while "hugo server" is running.
+#   - "dummy: true" means the item is a PLACEHOLDER (not approved yet). It shows a
+#     yellow "Placeholder" badge in the preview and blocks the live build. When the
+#     text is approved, change it to "dummy: false". "needs_approval: true" works the same.
+
+# Big headline on the home page.
+tagline:
+  dummy: true
+  text: Engineering the infrastructure behind connectivity.
+
+# Signature block (sentence case). Line 1 is the small orange line above the
+# headline and the name in the footer. Lines 2 and 3 appear in the footer;
+# line 3 also appears under the home page headline.
+signature:
+  dummy: true
+  lines:
+    - YOTL, telecom infrastructure
+    - Engineering the infrastructure behind connectivity.
+    - Infrastructure. Engineering. Connectivity.
+
+# Supporting line under the home page headline. Draft, to review.
+supporting_line:
+  dummy: true
+  status: to review
+  text: Building the foundations of reliable telecommunications infrastructure through engineering, infrastructure services and operational support.

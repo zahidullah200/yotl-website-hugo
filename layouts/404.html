@@ -1,0 +1,6 @@
+{{ define "main" }}
+{{- /* Page not found. Text: content/not-found.md. */ -}}
+{{- $p := site.GetPage "/not-found" -}}
+{{ partial "page-hero.html" (dict "page" $p "art" "") }}
+<section class="section"><div class="container"><a class="btn btn-primary" href="{{ partial "link.html" $p.Params.button.link }}">{{ $p.Params.button.label }}</a></div></section>
+{{ end }}

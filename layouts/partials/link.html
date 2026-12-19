@@ -1,0 +1,3 @@
+{{- /* Turns a site path like "/contact/" into a link that also works when the
+       site lives in a sub-folder (for example on GitHub Pages). */ -}}
+{{- return (strings.TrimPrefix "/" . | relURL) -}}

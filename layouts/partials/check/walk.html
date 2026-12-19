@@ -1,0 +1,38 @@
+{{- /* Pre-launch check helper. Walks any data (maps and lists) and returns a list
+       of problems: items marked dummy: true or needs_approval: true, and live text
+       that contains the word "international".
+       Input: (dict "node" <data> "path" "where it is" "live" true/false)
+       Text under "intro_variants" is review-only (never live), so it is not checked
+       for the word, but its flags still count. */ -}}
+{{- $out := slice -}}
+{{- $node := .node -}}
+{{- $path := .path -}}
+{{- $live := .live -}}
+{{- if reflect.IsMap $node -}}
+  {{- $flags := slice -}}
+  {{- if eq (index $node "dummy") true }}{{ $flags = $flags | append "dummy" }}{{ end -}}
+  {{- if eq (index $node "needs_approval") true }}{{ $flags = $flags | append "needs_approval" }}{{ end -}}
+  {{- if $flags -}}
+    {{- $label := "" -}}
+    {{- with index $node "lines" }}{{ $label = index . 0 }}{{ end -}}
+    {{- range slice "name" "label" "heading" "id" "text" -}}
+      {{- $v := index $node . -}}
+      {{- if and (not $label) $v (eq (printf "%T" $v) "string") }}{{ $label = $v }}{{ end -}}
+    {{- end -}}
+    {{- with index $node "role" }}{{ $label = printf "%s (%s)" $label . }}{{ end -}}
+    {{- $out = $out | append (printf "%s: %s [%s]" $path (truncate 70 $label) (delimit $flags ", ")) -}}
+  {{- end -}}
+  {{- range $k, $v := $node -}}
+    {{- $childLive := and $live (ne $k "intro_variants") -}}
+    {{- $out = $out | append (partial "check/walk.html" (dict "node" $v "path" (printf "%s > %s" $path $k) "live" $childLive)) -}}
+  {{- end -}}
+{{- else if reflect.IsSlice $node -}}
+  {{- range $i, $v := $node -}}
+    {{- $out = $out | append (partial "check/walk.html" (dict "node" $v "path" (printf "%s[%d]" $path $i) "live" $live)) -}}
+  {{- end -}}
+{{- else if and $live (eq (printf "%T" $node) "string") -}}
+  {{- if findRE `(?i)international` $node -}}
+    {{- $out = $out | append (printf "%s: live text uses the word \"international\"" $path) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $out -}}

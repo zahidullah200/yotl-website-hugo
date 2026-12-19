@@ -1,0 +1,19 @@
+{{ define "main" }}
+{{- /* FAQ page. Text: content/faq/_index.md. Each answer opens and closes
+       (the browser's built-in <details>, so it works with keyboard and without JS). */ -}}
+{{ partial "page-hero.html" (dict "page" . "art" "faq") }}
+{{- $p := .Params -}}
+<section class="section">
+  <div class="container faq-wrap">
+    {{ range $p.questions }}
+    <details class="faq-item">
+      <summary>{{ .question }}</summary>
+      <p>{{ .answer }}</p>
+    </details>
+    {{ end }}
+    {{ with $p.closing }}
+    <p class="faq-closing">{{ .text }} <a class="btn btn-primary" href="{{ partial "link.html" .button.link }}">{{ .button.label }}</a></p>
+    {{ end }}
+  </div>
+</section>
+{{ end }}

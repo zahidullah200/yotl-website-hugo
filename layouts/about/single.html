@@ -1,0 +1,23 @@
+{{ define "main" }}
+{{- /* Leadership page. Text: content/about/leadership.md; people: data/leadership.yaml. */ -}}
+{{ partial "page-hero.html" (dict "page" . "art" "leadership") }}
+{{- $photo := .Params.photo_label -}}
+<section class="section">
+  <div class="container">
+    <p class="section-lead">{{ .Params.intro }}</p>
+    <ul class="team-grid">
+      {{ range hugo.Data.leadership.members }}
+      <li class="team-card">
+        <svg class="avatar" viewBox="0 0 120 120" role="img" aria-label="{{ $photo }}"><use href="#i-person"/></svg>
+        <div class="team-body">
+          <p class="team-role">{{ .role }}</p>
+          <h2 class="team-name">{{ .name }} {{ partial "ph.html" (dict "on" .dummy) }}</h2>
+          <p class="team-resp">{{ .responsibility }}</p>
+          <p class="team-bio">{{ .bio }}</p>
+        </div>
+      </li>
+      {{ end }}
+    </ul>
+  </div>
+</section>
+{{ end }}

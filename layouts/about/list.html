@@ -1,0 +1,88 @@
+{{ define "main" }}
+{{- /* About page. Text: content/about/_index.md and data/values.yaml. */ -}}
+{{ partial "page-hero.html" (dict "page" . "art" "about") }}
+{{- $p := .Params -}}
+<section class="section">
+  <div class="container split">
+    <div class="prose">
+      {{ range $p.sections }}
+      <h2>{{ .heading }}</h2>
+      {{ range .paragraphs }}<p>{{ . }}</p>
+      {{ end }}{{ end }}
+    </div>
+    <aside class="fact-card" aria-labelledby="facts-h">
+      <h2 id="facts-h">{{ $p.facts.heading }}</h2>
+      <dl>
+        {{ range $p.facts.items }}<dt>{{ .label }}</dt><dd>{{ .value }}</dd>
+        {{ end }}
+      </dl>
+    </aside>
+  </div>
+</section>
+
+{{ with $p.licences }}
+<section class="section section-tight" aria-labelledby="licences-h">
+  <div class="container two-col">
+    <div>
+      <h2 id="licences-h">{{ .heading }}</h2>
+      <p>{{ .intro }}</p>
+      <dl class="licence-list">
+        {{ range .items }}<div><dt>{{ .label }}</dt><dd>{{ .value }} {{ partial "ph.html" (dict "on" .dummy) }}</dd></div>
+        {{ end }}
+      </dl>
+    </div>
+    {{ with $p.documents }}
+    <div>
+      <h2>{{ .heading }} {{ partial "ph.html" (dict "on" .dummy) }}</h2>
+      <ul class="doc-list">
+        {{ $pending := .pending }}
+        {{ range .items }}<li><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M6 2h8l5 5v15H6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 2v5h5M9 13h7M9 17h7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+          {{ if .file }}<a href="{{ partial "link.html" .file }}">{{ .name }}</a>{{ else }}<span>{{ .name }}</span><span class="muted">{{ $pending }}</span>{{ end }}</li>
+        {{ end }}
+      </ul>
+    </div>
+    {{ end }}
+  </div>
+</section>
+{{ end }}
+
+<section class="section section-alt">
+  <div class="container two-col">
+    <div class="statement">
+      <p class="eyebrow">{{ $p.vision.label }}</p>
+      <p class="statement-text">{{ $p.vision.text }}</p>
+    </div>
+    <div class="statement">
+      <p class="eyebrow">{{ $p.mission.label }}</p>
+      <p class="statement-text">{{ $p.mission.text }}</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2>{{ $p.values_heading }}</h2>
+    <ul class="values values-light">
+      {{ range hugo.Data.values.values }}<li><h3>{{ .name }}</h3><p>{{ .text }}</p></li>{{ end }}
+    </ul>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container split">
+    <div>
+      <h2>{{ $p.objectives_heading }}</h2>
+      <ul class="checklist">
+        {{ range $p.objectives }}<li><svg aria-hidden="true"><use href="#i-check"/></svg>{{ . }}</li>{{ end }}
+      </ul>
+    </div>
+    <div>
+      <h2>{{ $p.organization_heading }}</h2>
+      <dl class="org-list">
+        {{ range $p.organization }}<dt>{{ .name }}</dt><dd>{{ .text }}</dd>{{ end }}
+      </dl>
+      <p><a class="text-link" href="{{ partial "link.html" $p.leadership_link.url }}">{{ $p.leadership_link.label }}</a></p>
+    </div>
+  </div>
+</section>
+{{ end }}

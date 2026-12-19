@@ -1,0 +1,6 @@
+/public/
+/live-build/
+/preview-build/
+/resources/_gen/
+/.hugo_build.lock
+.DS_Store

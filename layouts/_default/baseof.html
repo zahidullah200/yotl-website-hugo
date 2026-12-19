@@ -1,0 +1,27 @@
+{{- /* Page frame shared by every page. Editors never need to change this file. */ -}}
+{{- $p := cond (eq .Kind "404") (site.GetPage "/not-found") . -}}
+{{- $env := cond (eq hugo.Environment "development") "local" hugo.Environment -}}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  {{ partial "head.html" (dict "page" . "p" $p) }}
+</head>
+<body class="env-{{ $env }}">
+  {{- if .IsHome }}{{ partial "prelaunch-check.html" . }}{{ end }}
+  <a class="skip-link" href="#main">{{ site.Params.skip_link }}</a>
+  {{ if ne hugo.Environment "production" }}
+  <div class="env-banner" role="note">
+    <strong>{{ $env | strings.FirstUpper }} build.</strong> Items marked <span class="ph-badge">Placeholder</span> are dummy content and must be replaced before launch.
+  </div>
+  {{ end }}
+  {{ partial "header.html" . }}
+  <main id="main" tabindex="-1">
+    {{ block "main" . }}{{ end }}
+  </main>
+  {{ partial "footer.html" . }}
+  {{- with site.Params.quote_button }}{{ if and .show (ne $.Section "contact") }}
+  <a class="quote-float" href="{{ partial "link.html" .link }}">{{ .label }}</a>
+  {{- end }}{{ end }}
+  {{ partial "icons.html" . }}
+</body>
+</html>

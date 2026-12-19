@@ -1,0 +1,208 @@
+# =====================================================================
+# HUGO.TOML: SITE-WIDE SETTINGS
+# Used on: every page (browser tab, logo, top menu, footer).
+#
+# HOW TO EDIT (TOML format)
+#   - Each setting is:  name = "value"   Keep the quotes around text.
+#   - Only change the text inside the quotes.
+#   - Lines starting with # are notes. The website ignores them.
+#   - A line in [square brackets] starts a group. Do not rename them.
+#   - [[menu.main]] blocks are the top menu, one block per link:
+#       name    = the text people see
+#       pageRef = which page it opens (do not change unless you add a page)
+#       weight  = the order (smaller numbers come first)
+#   - Save the file. The page reloads by itself while "hugo server" is running.
+# =====================================================================
+
+# The real web address. Set this before launch.
+baseURL = "https://www.example.com/"
+locale = "en"
+title = "YOTL"
+disableKinds = ["taxonomy", "term", "RSS"]
+enableRobotsTXT = false
+disableHugoGeneratorInject = true
+
+[outputs]
+  home = ["HTML"]
+  section = ["HTML"]
+  page = ["HTML"]
+
+[markup.goldmark.renderer]
+  unsafe = false
+
+[params]
+  # Company name, as shown in the browser tab and the footer.
+  name = "YOTL"
+  # Full legal name.
+  legal_name = "Yasir Omar Shirzad Telecom and Logistics Services Company"
+  # Description search engines show when a page has none of its own.
+  short_description = "Afghanistan-based telecom infrastructure and logistics company."
+  # Small labels used on every page.
+  skip_link = "Skip to main content"
+  menu_button = "Menu"
+
+# Logo at the top left. Put a new image in static/assets/img/ and change the
+# file name here. Keep width and height in the same proportion as the image.
+[params.logo]
+  file = "/assets/img/yotl-logo.png"
+  width = 150
+  height = 75
+
+# Floating "Request a quote" button (bottom right, after scrolling down).
+# It is hidden on the Contact page. To switch it off, set show = false.
+[params.quote_button]
+  show = true
+  label = "Request a quote"
+  link = "/contact/#quote"
+
+# Footer text at the bottom of every page.
+[params.footer]
+  legal_line = "Yasir Omar Shirzad Telecom and Logistics Services Company. Registered in Afghanistan."
+  copyright = "YOTL. All rights reserved."
+  scope_note = "All work is carried out only within the scope authorized by ATRA and each operator's contract."
+  # Headings of the two footer link columns (the links are [[menu.footer_company]]
+  # and [[menu.footer_services]] below).
+  company_heading = "Company"
+  company_label = "Footer"
+  services_heading = "What we do"
+  services_label = "Footer services"
+  # Heading of the footer contact column (details come from data/contact.yaml).
+  contact_heading = "Get in touch"
+
+# ---------------------------------------------------------------------
+# TOP MENU
+# ---------------------------------------------------------------------
+
+[[menu.main]]
+  name = "Home"
+  pageRef = "/"
+  weight = 10
+
+# "Company" opens a small drop-down list. Its links are the blocks below
+# that have parent = "about".
+[[menu.main]]
+  name = "Company"
+  pageRef = "/about"
+  weight = 20
+  identifier = "about"
+
+[[menu.main]]
+  name = "About YOTL"
+  pageRef = "/about"
+  weight = 1
+  parent = "about"
+
+[[menu.main]]
+  name = "Leadership"
+  pageRef = "/about/leadership"
+  weight = 2
+  parent = "about"
+
+[[menu.main]]
+  name = "Projects"
+  pageRef = "/projects"
+  weight = 3
+  parent = "about"
+
+[[menu.main]]
+  name = "Careers"
+  pageRef = "/careers"
+  weight = 4
+  parent = "about"
+
+[[menu.main]]
+  name = "FAQ"
+  pageRef = "/faq"
+  weight = 5
+  parent = "about"
+
+[[menu.main]]
+  name = "Services"
+  pageRef = "/services"
+  weight = 30
+
+[[menu.main]]
+  name = "How we work"
+  pageRef = "/how-we-work"
+  weight = 40
+
+[[menu.main]]
+  name = "Operations and maintenance"
+  pageRef = "/operations"
+  weight = 50
+
+[[menu.main]]
+  name = "Safety and quality"
+  pageRef = "/safety-quality"
+  weight = 60
+
+[[menu.main]]
+  name = "Coverage"
+  pageRef = "/coverage"
+  weight = 70
+
+[[menu.main]]
+  name = "Contact"
+  pageRef = "/contact"
+  weight = 80
+  [menu.main.params]
+    cta = true
+
+# ---------------------------------------------------------------------
+# FOOTER MENUS
+# ---------------------------------------------------------------------
+
+[[menu.footer_company]]
+  name = "About YOTL"
+  pageRef = "/about"
+  weight = 10
+
+[[menu.footer_company]]
+  name = "Leadership"
+  pageRef = "/about/leadership"
+  weight = 20
+
+[[menu.footer_company]]
+  name = "Projects"
+  pageRef = "/projects"
+  weight = 25
+
+[[menu.footer_company]]
+  name = "Careers"
+  pageRef = "/careers"
+  weight = 26
+
+[[menu.footer_company]]
+  name = "FAQ"
+  pageRef = "/faq"
+  weight = 27
+
+[[menu.footer_company]]
+  name = "Coverage"
+  pageRef = "/coverage"
+  weight = 30
+
+[[menu.footer_company]]
+  name = "Contact"
+  pageRef = "/contact"
+  weight = 40
+
+[[menu.footer_services]]
+  name = "Services"
+  pageRef = "/services"
+  weight = 10
+
+[[menu.footer_services]]
+  name = "How we work"
+  pageRef = "/how-we-work"
+  weight = 20
+
+[[menu.footer_services]]
+  name = "Operations and maintenance"
+  pageRef = "/operations"
+  weight = 30
+
+[[menu.footer_services]]
+  name = "Safety and quality"
+  pageRef = "/safety-quality"
+  weight = 40

@@ -1,0 +1,35 @@
+{{ define "main" }}
+{{- /* Careers page. Text: content/careers/_index.md. */ -}}
+{{ partial "page-hero.html" (dict "page" . "art" "careers") }}
+{{- $p := .Params -}}
+<section class="section">
+  <div class="container split">
+    <div>
+      <h2>{{ $p.roles_heading }}</h2>
+      {{ with $p.roles }}
+      <ul class="role-list">
+        {{ range . }}
+        <li class="card role-card">
+          <h3>{{ .title }} {{ partial "ph.html" (dict "on" .dummy) }}</h3>
+          <p class="role-meta"><span>{{ .team }}</span><span>{{ .location }}</span></p>
+          <p>{{ .text }}</p>
+        </li>
+        {{ end }}
+      </ul>
+      {{ else }}<p>{{ $p.no_roles }}</p>{{ end }}
+      {{ with $p.apply }}
+      <div class="contact-card apply-card">
+        <h2>{{ .heading }} {{ partial "ph.html" (dict "on" .dummy) }}</h2>
+        <p>{{ .text }} <a href="mailto:{{ .email }}">{{ .email }}</a></p>
+      </div>
+      {{ end }}
+    </div>
+    <aside class="fact-card">
+      <h2>{{ $p.teams_heading }}</h2>
+      <ul class="checklist">
+        {{ range $p.teams }}<li><svg aria-hidden="true"><use href="#i-check"/></svg>{{ . }}</li>{{ end }}
+      </ul>
+    </aside>
+  </div>
+</section>
+{{ end }}

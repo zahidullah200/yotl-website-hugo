@@ -1,0 +1,12 @@
+{{- /* Blue page header for inner pages. Called with (dict "page" . "art" "about"). */ -}}
+{{- $p := .page -}}
+<header class="page-hero{{ if .art }} has-art{{ end }}">
+  <div class="container page-hero-grid">
+    <div class="page-hero-copy">
+      {{ with $p.Params.breadcrumb }}<nav class="breadcrumb" aria-label="Breadcrumb"><ol>{{ range . }}<li><a href="{{ partial "link.html" .url }}">{{ .label }}</a></li>{{ end }}<li aria-current="page">{{ $p.Title }}</li></ol></nav>{{ end }}
+      <h1>{{ $p.Title }}</h1>
+      {{ with $p.Params.lead }}<p class="lead">{{ . }}</p>{{ end }}
+    </div>
+    {{ partial "hero-art.html" .art }}
+  </div>
+</header>

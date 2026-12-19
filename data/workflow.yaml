@@ -1,0 +1,67 @@
+# WORKFLOW (business plan section 8).
+# Used on: the How we work page (the timeline).
+# Steps are numbered automatically, in the order listed.
+# Phases group the steps: "first_step" and "last_step" are step numbers.
+# "color" is one of: blue, navy, orange, green.
+# In range_text, {first} and {last} are filled in automatically.
+#
+# HOW TO EDIT (read this first)
+#   - Only change the text AFTER the colon. Never change the word before it.
+#   - Keep the spaces at the start of each line exactly as they are.
+#     YAML uses those spaces to know what belongs together. Use spaces, never Tab.
+#   - A line that starts with a dash "- " is one item in a list. To add an item,
+#     copy a whole item (every line of it) and paste it below, then edit it.
+#   - If your text contains a colon ":" or starts with a quote or a symbol,
+#     put the whole text in double quotes: text: "Note: like this"
+#   - Lines starting with # are notes for you. The website ignores them.
+#   - Save the file. The page reloads by itself while "hugo server" is running.
+
+range_text: Steps {first} to {last}
+phases:
+  - name: Plan
+    color: blue
+    first_step: 1
+    last_step: 5
+  - name: Secure
+    color: navy
+    first_step: 6
+    last_step: 9
+  - name: Build
+    color: orange
+    first_step: 10
+    last_step: 12
+  - name: Hand over
+    color: green
+    first_step: 13
+    last_step: 14
+
+# The 14 steps.
+steps:
+  - name: Requirement and search ring
+    text: Receive the operator's coordinates, search ring, coverage need, tower type, height, loading and other criteria.
+  - name: Desktop screening
+    text: Review terrain, access, land availability, power, logistics, security, transmission and constraints.
+  - name: Candidate survey
+    text: Collect coordinates, photos, access data, dimensions, landowner information, power options and required survey data.
+  - name: Candidate submission
+    text: Submit the required alternatives and identify technical and commercial constraints.
+  - name: Operator selection
+    text: Obtain written confirmation of the preferred candidate.
+  - name: Land and access
+    text: Complete lease and use rights, access rights, boundaries, term and applicable local approvals.
+  - name: Detailed survey and design
+    text: Confirm tower loading, foundation, compound, grounding, power, equipment space and expansion requirements.
+  - name: BOQ, method, HSE and QA
+    text: Prepare the bill of quantities, drawings, method statements, schedule, inspection and test plan, and HSE controls.
+  - name: Approval to build
+    text: Secure the required operator and other approvals before permanent works.
+  - name: Procurement and mobilization
+    text: Order approved materials, award subcontract packages, and mobilize logistics and site teams.
+  - name: Construction
+    text: Civil works, foundation, tower erection, compound, grounding, power and approved telecom interfaces.
+  - name: Testing and commissioning
+    text: Complete electrical, grounding, structural and applicable telecom tests.
+  - name: Acceptance
+    text: Clear snags and obtain operator inspection and acceptance.
+  - name: Handover and OPEX
+    text: Submit as-builts, test records and material records, and activate maintenance and SLA processes.

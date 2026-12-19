@@ -1,0 +1,37 @@
+# SOCIAL MEDIA AND WHATSAPP LINKS
+# Used on: the Contact page and the footer (small round buttons).
+# These are PLACEHOLDERS: YOTL's accounts are not set up or approved yet.
+# While "url" is empty the button shows but goes nowhere.
+#
+# To connect a button, paste the full address of the account, for example:
+#   url: https://www.linkedin.com/company/your-company
+# For WhatsApp use https://wa.me/ followed by the number with country code
+# and no spaces or plus sign, for example https://wa.me/93700000000
+# To hide a button, delete its three lines (from the dash to "short").
+# When the links are approved, change dummy: true to dummy: false.
+#
+# HOW TO EDIT (read this first)
+#   - Only change the text AFTER the colon. Never change the word before it.
+#   - Keep the spaces at the start of each line exactly as they are.
+#     YAML uses those spaces to know what belongs together. Use spaces, never Tab.
+#   - A line that starts with a dash "- " is one item in a list.
+#   - Lines starting with # are notes for you. The website ignores them.
+#   - "dummy: true" means the item is a PLACEHOLDER (not approved yet). It shows a
+#     yellow "Placeholder" badge in the preview and blocks the live build.
+
+dummy: true
+heading: Follow and message us
+pending_note: Social media and WhatsApp links will be added once the accounts are approved.
+links:
+  - name: WhatsApp
+    url: ""
+    short: WA
+  - name: LinkedIn
+    url: ""
+    short: in
+  - name: Facebook
+    url: ""
+    short: f
+  - name: X
+    url: ""
+    short: X

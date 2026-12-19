@@ -1,0 +1,37 @@
+{{- $f := site.Params.footer -}}
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      {{ partial "signature.html" "signature-footer" }}
+      <p class="footer-legal">{{ $f.legal_line }}</p>
+    </div>
+    <nav aria-label="{{ $f.company_label }}">
+      <h2 class="footer-heading">{{ $f.company_heading }}</h2>
+      <ul>
+        {{ range site.Menus.footer_company }}<li><a href="{{ .URL }}">{{ .Name }}</a></li>
+        {{ end }}
+      </ul>
+    </nav>
+    <nav aria-label="{{ $f.services_label }}">
+      <h2 class="footer-heading">{{ $f.services_heading }}</h2>
+      <ul>
+        {{ range site.Menus.footer_services }}<li><a href="{{ .URL }}">{{ .Name }}</a></li>
+        {{ end }}
+      </ul>
+    </nav>
+    {{- $c := hugo.Data.contact }}
+    <div class="footer-contact">
+      <h2 class="footer-heading">{{ $f.contact_heading }} {{ partial "ph.html" (dict "on" $c.dummy) }}</h2>
+      <ul>
+        {{ with $c.email }}<li><a href="mailto:{{ . }}">{{ . }}</a></li>{{ end }}
+        {{ with $c.phone }}<li>{{ if in (upper .) "X" }}{{ . }}{{ else }}<a href="tel:{{ replace . " " "" }}">{{ . }}</a>{{ end }}</li>{{ end }}
+        {{ with $c.address }}<li>{{ . }}</li>{{ end }}
+      </ul>
+      {{ partial "social.html" . }}
+    </div>
+  </div>
+  <div class="container footer-base">
+    <p>&copy; {{ now.Year }} {{ $f.copyright }}</p>
+    <p>{{ $f.scope_note }}</p>
+  </div>
+</footer>

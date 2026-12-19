@@ -1,0 +1,22 @@
+{{ define "main" }}
+{{- /* Operations. Text: content/operations/_index.md; cards: data/maintenance.yaml. */ -}}
+{{ partial "page-hero.html" (dict "page" . "art" "operations") }}
+{{- $p := .Params -}}
+<section class="section bg-blueprint">
+  <div class="container">
+    <div class="prose">
+      {{ range $p.paragraphs }}<p>{{ . }}</p>
+      {{ end }}
+    </div>
+    <ul class="card-grid card-grid-tight icon-cards">
+      {{ range hugo.Data.maintenance.maintenance }}<li class="card card-accent"><span class="card-icon" aria-hidden="true"><svg><use href="#i-{{ .icon | default "check" }}"/></svg></span><h2 class="h3">{{ .name }}</h2><p>{{ .text }}</p></li>{{ end }}
+    </ul>
+  </div>
+</section>
+<section class="section section-alt bg-stripes">
+  <div class="container prose">
+    <h2>{{ $p.measurable.heading }}</h2>
+    <p>{{ $p.measurable.text }}</p>
+  </div>
+</section>
+{{ end }}

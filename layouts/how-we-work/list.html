@@ -1,0 +1,42 @@
+{{ define "main" }}
+{{- /* How we work. Text: content/how-we-work/_index.md; steps and phases: data/workflow.yaml. */ -}}
+{{ partial "page-hero.html" (dict "page" . "art" "how-we-work") }}
+{{- $p := .Params -}}
+{{- $w := hugo.Data.workflow -}}
+{{- $phaseClass := dict "blue" "plan" "navy" "secure" "orange" "build" "green" "handover" -}}
+<section class="section">
+  <div class="container">
+    <h2>{{ $p.workflow_heading }}</h2>
+    <p class="section-lead">{{ $p.workflow_lead }}</p>
+    <div class="timeline">
+      {{ range $w.phases }}{{ $key := index $phaseClass .color | default "plan" }}{{ $first := .first_step }}{{ $last := .last_step }}
+      <section class="tl-phase tl-{{ $key }}" aria-labelledby="phase-{{ $key }}">
+        <h3 class="tl-phase-h" id="phase-{{ $key }}"><span class="tl-phase-dot" aria-hidden="true"></span>{{ .name }} <span class="tl-range">{{ replace (replace $w.range_text "{first}" (string $first)) "{last}" (string $last) }}</span></h3>
+        <ol class="workflow" start="{{ $first }}">
+          {{ range $i, $s := $w.steps }}{{ $n := add $i 1 }}{{ if and (ge $n $first) (le $n $last) }}
+          <li><span class="num" aria-hidden="true">{{ $n }}</span><div><h4 class="h3">{{ $s.name }}</h4><p>{{ $s.text }}</p></div></li>
+          {{ end }}{{ end }}
+        </ol>
+      </section>
+      {{ end }}
+    </div>
+  </div>
+</section>
+<section class="section section-alt">
+  <div class="container split">
+    <div>
+      <h2>{{ $p.engineering_heading }}</h2>
+      <ul class="checklist">
+        {{ range $p.engineering }}<li><svg aria-hidden="true"><use href="#i-check"/></svg>{{ . }}</li>{{ end }}
+      </ul>
+    </div>
+    <div>
+      <h2>{{ $p.procurement_heading }}</h2>
+      <p>{{ $p.procurement_text }}</p>
+      <ul class="checklist">
+        {{ range $p.procurement }}<li><svg aria-hidden="true"><use href="#i-check"/></svg>{{ . }}</li>{{ end }}
+      </ul>
+    </div>
+  </div>
+</section>
+{{ end }}

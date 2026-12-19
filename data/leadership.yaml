@@ -1,0 +1,43 @@
+# LEADERSHIP TEAM (item B).
+# Used on: the Leadership page (About > Leadership).
+# Each person is one item under "members". To add a person, copy one whole
+# item (from "- dummy:" down to "bio:") and paste it at the end of the list.
+# To remove a person, delete all the lines of their item.
+# Roles come from the business plan (section 13). Do not add contact details,
+# qualifications or years of experience until approved details are provided.
+#
+# HOW TO EDIT (read this first)
+#   - Only change the text AFTER the colon. Never change the word before it.
+#   - Keep the spaces at the start of each line exactly as they are.
+#     YAML uses those spaces to know what belongs together. Use spaces, never Tab.
+#   - A line that starts with a dash "- " is one item in a list. To add an item,
+#     copy a whole item (every line of it) and paste it below, then edit it.
+#   - If your text contains a colon ":" or starts with a quote or a symbol,
+#     put the whole text in double quotes: text: "Note: like this"
+#   - Lines starting with # are notes for you. The website ignores them.
+#   - Save the file. The page reloads by itself while "hugo server" is running.
+#   - "dummy: true" means the item is a PLACEHOLDER (not approved yet). It shows a
+#     yellow "Placeholder" badge in the preview and blocks the live build. When the
+#     text is approved, change it to "dummy: false". "needs_approval: true" works the same.
+
+members:
+  - dummy: true
+    name: Name Surname
+    role: CEO / General Manager
+    responsibility: Overall accountability, strategy, external relations and major approvals.
+    bio: Biography to be added.
+  - dummy: true
+    name: Name Surname
+    role: Technical Director
+    responsibility: Engineering standards, design approval and technical authority.
+    bio: Biography to be added.
+  - dummy: true
+    name: Name Surname
+    role: Project and Rollout Manager
+    responsibility: Schedule, sites, subcontractors, reporting and acceptance.
+    bio: Biography to be added.
+  - dummy: true
+    name: Name Surname
+    role: HSE and QA/QC Lead
+    responsibility: Safety and quality systems, audits, inspection and test records, and corrective actions.
+    bio: Biography to be added.

@@ -1,0 +1,87 @@
+{{ define "main" }}
+{{- /* Contact. Text: content/contact/_index.md; details: data/contact.yaml;
+       social buttons: data/social.yaml. */ -}}
+{{ partial "page-hero.html" (dict "page" . "art" "contact") }}
+{{- $p := .Params -}}
+{{- $c := hugo.Data.contact -}}
+{{- $f := $p.form -}}
+{{- $s := hugo.Data.social -}}
+<section class="section">
+  <div class="container contact-layout">
+    <div class="form-card" id="quote">
+      <h2>{{ $f.heading }} {{ partial "ph.html" (dict "on" $f.dummy "label" "Placeholder form") }}</h2>
+      <p class="muted">{{ $f.intro }}</p>
+      {{- $netlify := eq $f.action "netlify" -}}
+      <form class="quote-form" method="post" name="quote"
+        {{- if $netlify }} action="{{ .RelPermalink }}" data-netlify="true"{{ else if $f.action }} action="{{ $f.action }}"{{ end }}
+        data-connected="{{ if $f.action }}yes{{ else }}no{{ end }}">
+        {{ if $netlify }}<input type="hidden" name="form-name" value="quote">{{ end }}
+        <div class="form-row">
+          <div class="field"><label for="q-name">{{ $f.fields.name }}</label><input id="q-name" name="name" type="text" autocomplete="name" required></div>
+          <div class="field"><label for="q-company">{{ $f.fields.company }}</label><input id="q-company" name="company" type="text" autocomplete="organization"></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label for="q-email">{{ $f.fields.email }}</label><input id="q-email" name="email" type="email" autocomplete="email" required></div>
+          <div class="field"><label for="q-phone">{{ $f.fields.phone }}</label><input id="q-phone" name="phone" type="tel" autocomplete="tel"></div>
+        </div>
+        <div class="field">
+          <label for="q-service">{{ $f.fields.service }}</label>
+          <select id="q-service" name="service">
+            <option value="">{{ $f.fields.service_choose }}</option>
+            {{ range hugo.Data.services.services }}<option>{{ .name }}</option>
+            {{ end }}<option>{{ $f.fields.service_other }}</option>
+          </select>
+        </div>
+        <div class="field"><label for="q-message">{{ $f.fields.message }}</label><textarea id="q-message" name="message" rows="5" required></textarea></div>
+        <button class="btn btn-primary" type="submit">{{ $f.submit }}</button>
+        <p class="form-status" role="status" aria-live="polite" hidden data-not-connected="{{ $f.not_connected_note }}"></p>
+        <p class="form-privacy">{{ $f.privacy_note }}</p>
+      </form>
+    </div>
+
+    <div class="contact-side">
+      {{ with $p.next_steps }}
+      <div class="steps-card">
+        <h2>{{ .heading }} {{ partial "ph.html" (dict "on" .dummy) }}</h2>
+        <ol class="next-steps">
+          {{ range $i, $step := .steps }}<li><span class="num">{{ add $i 1 }}</span><span>{{ $step }}</span></li>
+          {{ end }}
+        </ol>
+      </div>
+      {{ end }}
+
+      <div class="contact-card">
+        <h2>{{ $c.heading }} {{ partial "ph.html" (dict "on" $c.dummy) }}</h2>
+        {{ with $c.email }}<p><strong>{{ $p.labels.email }}</strong> <a href="mailto:{{ . }}">{{ . }}</a></p>{{ end }}
+        {{ with $c.phone }}<p><strong>{{ $p.labels.phone }}</strong> {{ if in (upper .) "X" }}{{ . }}{{ else }}<a href="tel:{{ replace . " " "" }}">{{ . }}</a>{{ end }}</p>{{ end }}
+        {{ with $c.whatsapp }}<p><strong>{{ $p.labels.whatsapp }}</strong> {{ . }}</p>{{ end }}
+        {{ with $c.address }}<p><strong>{{ $p.labels.office }}</strong> {{ . }}</p>{{ end }}
+        {{ with $c.hours }}<p><strong>{{ $p.labels.hours }}</strong> {{ . }}</p>{{ end }}
+        {{ with $s }}
+        <h3 class="social-heading">{{ .heading }} {{ partial "ph.html" (dict "on" .dummy) }}</h3>
+        {{ partial "social.html" . }}
+        {{ if not (where .links "url" "!=" "") }}<p class="muted small">{{ .pending_note }}</p>{{ end }}
+        {{ end }}
+      </div>
+
+      {{ with $p.map_box }}
+      <div class="map-box">
+        <svg aria-hidden="true" viewBox="0 0 48 48" width="40" height="40"><path d="M24 4a14 14 0 0 0-14 14c0 10.5 14 26 14 26s14-15.5 14-26A14 14 0 0 0 24 4z" fill="#1b56b5"/><circle cx="24" cy="18" r="5.5" fill="#fff"/></svg>
+        <p>{{ .text }} {{ partial "ph.html" (dict "on" .dummy) }}</p>
+      </div>
+      {{ end }}
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container prose">
+    <h2>{{ $p.send_heading }}</h2>
+    <ul>
+      {{ range $p.send_list }}<li>{{ . }}</li>
+      {{ end }}
+    </ul>
+    <p>{{ $p.suppliers_text }}</p>
+  </div>
+</section>
+{{ end }}

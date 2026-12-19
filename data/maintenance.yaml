@@ -1,0 +1,42 @@
+# MAINTENANCE CARDS (business plan section 10).
+# Used on: the Operations and maintenance page.
+# "icon" chooses the small picture. Available icons:
+#   calendar, generator, wrench, power, key, tower, clipboard, box, shield,
+#   ladder, hook, bolt, lock, leaf, land, gauge, pin, civil, share, antenna, check
+#
+# HOW TO EDIT (read this first)
+#   - Only change the text AFTER the colon. Never change the word before it.
+#   - Keep the spaces at the start of each line exactly as they are.
+#     YAML uses those spaces to know what belongs together. Use spaces, never Tab.
+#   - A line that starts with a dash "- " is one item in a list. To add an item,
+#     copy a whole item (every line of it) and paste it below, then edit it.
+#   - If your text contains a colon ":" or starts with a quote or a symbol,
+#     put the whole text in double quotes: text: "Note: like this"
+#   - Lines starting with # are notes for you. The website ignores them.
+#   - Save the file. The page reloads by itself while "hugo server" is running.
+
+maintenance:
+  - icon: calendar
+    name: Preventive maintenance
+    text: Scheduled inspection of generators, batteries, DC systems, power, grounding, compound, tower condition, security and housekeeping.
+  - icon: generator
+    name: Generator maintenance
+    text: Manufacturer and operator schedules, running-hour logs, oil and filter records, cooling, exhaust and fuel checks, and safety shutdown tests.
+  - icon: wrench
+    name: Corrective maintenance
+    text: '24/7 escalation where the contract requires it: ticket receipt, dispatch, restoration, root cause and closure evidence.'
+  - icon: power
+    name: Power assurance
+    text: Monitoring of source availability, battery condition, solar, generator and grid performance, fuel where applicable and recurring faults.
+  - icon: key
+    name: Site access
+    text: Controlled access records and operator access rights according to contract.
+  - icon: tower
+    name: Tower and civil condition
+    text: Inspection of corrosion, bolts, foundations, fencing, drainage, cable support and visible structural issues.
+  - icon: clipboard
+    name: Documentation
+    text: Site logbook, maintenance checklists, photos, test readings, parts used, ticket history and closure approval.
+  - icon: box
+    name: Spares
+    text: Critical-spares register, minimum stock levels, issue and return records, and replenishment controls.

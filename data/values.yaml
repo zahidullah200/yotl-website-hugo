@@ -1,0 +1,29 @@
+# VALUES (business plan 3.3).
+# Used on: the About page and the dark values section on the home page.
+#
+# HOW TO EDIT (read this first)
+#   - Only change the text AFTER the colon. Never change the word before it.
+#   - Keep the spaces at the start of each line exactly as they are.
+#     YAML uses those spaces to know what belongs together. Use spaces, never Tab.
+#   - A line that starts with a dash "- " is one item in a list. To add an item,
+#     copy a whole item (every line of it) and paste it below, then edit it.
+#   - If your text contains a colon ":" or starts with a quote or a symbol,
+#     put the whole text in double quotes: text: "Note: like this"
+#   - Lines starting with # are notes for you. The website ignores them.
+#   - Save the file. The page reloads by itself while "hugo server" is running.
+
+values:
+  - name: Integrity
+    text: Transparent procurement, accurate reporting, conflict-of-interest controls and compliance.
+  - name: Safety
+    text: No schedule or commercial target overrides safe work practices.
+  - name: Quality
+    text: Build to approved design and terms of reference, and document inspection, testing and acceptance.
+  - name: Reliability
+    text: Maintain site availability through preventive maintenance and responsive corrective action.
+  - name: Accountability
+    text: Clear authorities, approvals, records, KPIs and audit trails.
+  - name: Partnership
+    text: Work constructively with ATRA, MCIT, operators, landowners, authorities, suppliers and communities.
+  - name: Future readiness
+    text: Design passive infrastructure for reasonable expansion and co-location where technically feasible.
