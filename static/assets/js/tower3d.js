@@ -24,7 +24,9 @@ var SPEED = {
 };
 // =========================================================================
 
-window.addEventListener("load", function () {
+// Started by the scene loader in main.js once the page has loaded and this
+// picture is on screen (see "3D scenes" there).
+(window.yotlScene || function (f) { window.addEventListener("load", f); })(function () {
   "use strict";
   var box = document.getElementById("tower3d");
   if (!box || !window.THREE) return;
@@ -55,7 +57,7 @@ window.addEventListener("load", function () {
   var canvas = renderer.domElement;
   var visible = true, dragging = false, lastX = 0, pointerX = 0, camDist = 26;
 
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, small ? 1.5 : 1.75));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, small ? 1.25 : 1.5));
   box.appendChild(canvas);
   scene.add(group);
 

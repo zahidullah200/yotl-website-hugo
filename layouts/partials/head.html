@@ -8,9 +8,6 @@
   {{ if $prod }}<link rel="canonical" href="{{ $page.Permalink }}">{{ end }}
   <link rel="icon" href="{{ "assets/img/favicon.svg" | relURL }}" type="image/svg+xml">
   {{ with resources.Get "css/main.css" }}{{ if $prod }}{{ with . | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">{{ end }}{{ else }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end }}{{ end }}
+  {{- /* The 3D scenes (three.js) are not loaded here: main.js loads them after the page has
+       appeared, once the picture is on screen. A still picture shows in the meantime. */}}
   <script src="{{ "assets/js/main.js" | relURL }}?v={{ (os.Stat "static/assets/js/main.js").ModTime.Unix }}" defer></script>
-  {{- $scene3d := index (dict "how-we-work" "process3d" "operations" "ops3d") $page.Section -}}
-  {{ with $scene3d }}{{ $f := printf "static/assets/js/%s.js" . }}<script src="{{ "assets/vendor/three.min.js" | relURL }}" defer></script>
-  <script src="{{ printf "assets/js/%s.js" . | relURL }}?v={{ (os.Stat $f).ModTime.Unix }}" defer></script>{{ end }}
-  {{ if $page.IsHome }}<script src="{{ "assets/vendor/three.min.js" | relURL }}" defer></script>
-  <script src="{{ "assets/js/tower3d.js" | relURL }}?v={{ (os.Stat "static/assets/js/tower3d.js").ModTime.Unix }}" defer></script>{{ end }}

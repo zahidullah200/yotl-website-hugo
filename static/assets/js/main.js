@@ -37,6 +37,57 @@
     if (!e.target.closest(".has-sub")) closeAll();
   });
 
+  // 3D scenes. Each 3D picture first shows a still picture (the poster), so the
+  // page appears at once. After the page has loaded and the picture is on screen,
+  // three.js and the scene file are fetched in the background, the scene starts,
+  // and the poster fades out. Visitors who prefer reduced motion keep the still
+  // picture, and nothing more is downloaded for them.
+  (function scenes() {
+    var spots = document.querySelectorAll("[data-scene]");
+    if (!spots.length) return;
+    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var threeLoading = null;
+    function load(src, done) {
+      var s = document.createElement("script");
+      s.src = src; s.async = true;
+      s.onload = done;
+      s.onerror = function () {};
+      document.head.appendChild(s);
+    }
+    function three(src, done) {
+      if (window.THREE) return done();
+      if (!threeLoading) { threeLoading = []; load(src, function () { threeLoading.forEach(function (f) { f(); }); }); }
+      threeLoading.push(done);
+    }
+    window.yotlScene = function (init) { init(); };
+    function start(spot) {
+      three(spot.getAttribute("data-three"), function () {
+        load(spot.getAttribute("data-scene"), function () {
+          // fade the poster out once the scene has drawn its first frames
+          var tries = 0;
+          (function check() {
+            var canvas = spot.querySelector("canvas");
+            if (canvas) { requestAnimationFrame(function () { requestAnimationFrame(function () { spot.classList.add("scene-live"); }); }); }
+            else if (tries++ < 40) setTimeout(check, 100);
+          })();
+        });
+      });
+    }
+    function begin() {
+      var idle = window.requestIdleCallback || function (f) { return setTimeout(f, 200); };
+      spots.forEach(function (spot) {
+        var go = function () { setTimeout(function () { idle(function () { start(spot); }, { timeout: 2500 }); }, 1500); };
+        if ("IntersectionObserver" in window) {
+          var io = new IntersectionObserver(function (en) {
+            if (en[0].isIntersecting) { io.disconnect(); go(); }
+          }, { rootMargin: "200px 0px" });
+          io.observe(spot);
+        } else go();
+      });
+    }
+    if (document.readyState === "complete") begin(); else window.addEventListener("load", begin);
+  })();
+
   // Header: frosted look once the page has scrolled a little.
   (function () {
     var h = document.querySelector(".site-header");
@@ -52,7 +103,7 @@
     if (!("IntersectionObserver" in window)) return;
     if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     var items = document.querySelectorAll(
-      "main .section .container > h2, main .section .section-lead, .card, .service, .team-card, .statement, .fact-card, .lifecycle li, .values li, .timeline .workflow li, .tl-phase-h, .checklist, .mob-plan li, .exec-card, .gate-card"
+      "main .section .container > h2, main .section .section-lead, .card, .svc-card, .why-card, .gate-strip li, .service, .team-card, .statement, .fact-card, .lifecycle li, .values li, .timeline .workflow li, .tl-phase-h, .checklist, .mob-plan li, .exec-card, .gate-card"
     );
     if (!items.length) return;
     var io = new IntersectionObserver(function (entries) {
@@ -66,12 +117,16 @@
       });
     }, { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
     var vh = window.innerHeight;
+    // Measure everything first, then change classes, so the browser lays the page out once.
+    var below = [];
     items.forEach(function (el, i) {
       // Leave anything already on screen alone so the first view never flickers.
-      if (el.getBoundingClientRect().top < vh) return;
-      el.classList.add("reveal");
-      el.style.transitionDelay = (i % 4) * 60 + "ms";
-      io.observe(el);
+      if (el.getBoundingClientRect().top >= vh) below.push([el, i]);
+    });
+    below.forEach(function (p) {
+      p[0].classList.add("reveal");
+      p[0].style.transitionDelay = (p[1] % 4) * 60 + "ms";
+      io.observe(p[0]);
     });
     document.documentElement.classList.add("js-reveal");
   })();

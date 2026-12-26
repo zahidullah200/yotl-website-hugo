@@ -1,0 +1,4 @@
+{{- /* The address of a 3D scene file, e.g. "tower3d", with a version number so browsers
+       fetch it again after it changes. Used with data-scene on the 3D picture wrappers. */ -}}
+{{- $f := printf "static/assets/js/%s.js" . -}}
+{{- return printf "%s?v=%d" (printf "assets/js/%s.js" . | relURL) (os.Stat $f).ModTime.Unix -}}

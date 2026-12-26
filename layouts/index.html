@@ -14,7 +14,8 @@
         {{ end }}
       </div>
     </div>
-    <div class="hero-art">
+    <div class="hero-art has-poster" data-scene="{{ partial "scene-src.html" "tower3d" }}" data-three="{{ "assets/vendor/three.min.js" | relURL }}">
+      <img class="scene-poster" src="{{ "assets/img/scene-tower.webp" | relURL }}" width="701" height="702" alt="" fetchpriority="high" decoding="async">
       <div id="tower3d" class="tower3d" hidden role="img" aria-label="{{ .Params.hero.tower_label }}" data-replay-label="{{ .Params.hero.replay_label | default "Replay tower build animation" }}"></div>
       <svg viewBox="0 0 320 320" class="hero-svg" aria-hidden="true">
         <circle cx="160" cy="170" r="130" fill="none" stroke="currentColor" stroke-opacity=".12" stroke-width="2"/>
@@ -27,12 +28,30 @@
   </div>
 </section>
 
+{{ with .Params.trust }}
+<div class="trust-wrap">
+  <div class="container">
+    <ul class="trust-strip">
+      {{ range . }}<li><span class="trust-icon" aria-hidden="true"><svg><use href="#i-{{ .icon }}"/></svg></span><span>{{ .text }}</span></li>
+      {{ end }}
+    </ul>
+  </div>
+</div>
+{{ end }}
+
 <section class="section" aria-labelledby="lifecycle-h">
   <div class="container">
-    <p class="eyebrow">{{ .Params.lifecycle.eyebrow }}</p>
-    <h2 id="lifecycle-h">{{ .Params.lifecycle.heading }}</h2>
-    <ol class="lifecycle">
-      {{ range $i, $step := .Params.lifecycle.steps }}<li><span class="num">{{ add $i 1 }}</span>{{ $step }}</li>{{ end }}
+    {{- $lc := .Params.lifecycle }}
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">{{ $lc.eyebrow }}</p>
+        <h2 id="lifecycle-h">{{ $lc.heading }}</h2>
+      </div>
+      {{ with $lc.link }}<a class="text-link" href="{{ partial "link.html" .url }}">{{ .label }}</a>{{ end }}
+    </div>
+    <ol class="gate-strip">
+      {{ range $i, $step := $lc.steps }}<li><span class="gs-node" aria-hidden="true"><svg><use href="#i-{{ index $lc.icons $i | default "check" }}"/></svg><span class="gs-num">{{ add $i 1 }}</span></span><span class="gs-name">{{ $step }}</span></li>
+      {{ end }}
     </ol>
   </div>
 </section>
@@ -44,12 +63,18 @@
     <p class="eyebrow">{{ .Params.services_section.eyebrow }}</p>
     <h2 id="services-h">{{ .Params.services_section.heading }}</h2>
     <p class="section-lead">{{ .Params.services_section.lead }}</p>
-    <ul class="card-grid">
+    {{- $more := .Params.services_section.more }}
+    <ul class="svc-grid">
       {{ range hugo.Data.services.services }}
-      <li class="card">
-        <svg class="icon" aria-hidden="true"><use href="#i-{{ .picture }}"/></svg>
-        <h3><a href="{{ partial "link.html" (printf "/services/#%s" .id) }}">{{ .name }}</a></h3>
+      <li class="svc-card">
+        <div class="svc-top">
+          <span class="svc-icon" aria-hidden="true"><svg><use href="#i-{{ .picture }}"/></svg></span>
+          <span class="svc-num" aria-hidden="true">{{ .number }}</span>
+        </div>
+        {{ with .tag }}<p class="svc-tag">{{ . }}</p>{{ end }}
+        <h3><a class="svc-link" href="{{ partial "link.html" (printf "/services/#%s" .id) }}">{{ .name }}</a></h3>
         <p>{{ .summary }}</p>
+        {{ with $more }}<span class="svc-more" aria-hidden="true">{{ . }} <span class="arrow">&rarr;</span></span>{{ end }}
       </li>
       {{ end }}
     </ul>
@@ -103,19 +128,31 @@
 </section>
 
 {{ with .Params.service_area }}
-<section class="area-band" aria-labelledby="area-h">
-  <div class="container area-inner">
-    <svg aria-hidden="true" viewBox="0 0 48 48" width="44" height="44"><path d="M24 4a14 14 0 0 0-14 14c0 10.5 14 26 14 26s14-15.5 14-26A14 14 0 0 0 24 4z" fill="#f47b20"/><circle cx="24" cy="18" r="5.5" fill="#fff"/></svg>
-    <div>
+<section class="section area-preview" aria-labelledby="area-h">
+  <div class="container area-grid">
+    <div class="area-copy">
+      {{ with .eyebrow }}<p class="eyebrow">{{ . }}</p>{{ end }}
       <h2 id="area-h">{{ .heading }}</h2>
       <p>{{ .text }}</p>
+      <a class="btn btn-primary" href="{{ partial "link.html" .link.url }}">{{ .link.label }}</a>
     </div>
-    <a class="text-link" href="{{ partial "link.html" .link.url }}">{{ .link.label }}</a>
+    {{- $m := hugo.Data.afghanistan_provinces }}
+    <a class="area-map" href="{{ partial "link.html" .link.url }}" tabindex="-1" aria-hidden="true">
+      <svg viewBox="{{ $m.viewbox }}" focusable="false">
+        {{ range $m.regions }}<path d="{{ .d }}"/>{{ end }}
+        {{ range $m.regions }}{{ if eq .id "kabul" }}{{ $k := .label_at }}
+        {{ range $m.regions }}{{ if ne .id "kabul" }}<line x1="{{ index $k 0 }}" y1="{{ index $k 1 }}" x2="{{ index .label_at 0 }}" y2="{{ index .label_at 1 }}"/>{{ end }}{{ end }}
+        {{ range $m.regions }}{{ if ne .id "kabul" }}<circle class="node" cx="{{ index .label_at 0 }}" cy="{{ index .label_at 1 }}" r="5"/>{{ end }}{{ end }}
+        <circle class="hub-glow" cx="{{ index $k 0 }}" cy="{{ index $k 1 }}" r="22"/>
+        <circle class="hub" cx="{{ index $k 0 }}" cy="{{ index $k 1 }}" r="10"/>
+        {{ end }}{{ end }}
+      </svg>
+    </a>
   </div>
 </section>
 {{ end }}
 
-<section class="section cta" aria-labelledby="cta-h">
+<section class="section cta cta-band" aria-labelledby="cta-h">
   <div class="container cta-inner">
     <div>
       <h2 id="cta-h">{{ .Params.cta.heading }}</h2>

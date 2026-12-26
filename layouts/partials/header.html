@@ -2,7 +2,8 @@
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="{{ "" | relURL }}" aria-label="{{ site.Params.name }} home">
-      <img src="{{ partial "link.html" site.Params.logo.file }}" alt="{{ site.Params.name }}" width="{{ site.Params.logo.width }}" height="{{ site.Params.logo.height }}">
+      {{- $logo := site.Params.logo.file -}}{{- $webp := replace $logo ".png" ".webp" -}}
+      <picture>{{ if and (ne $webp $logo) (fileExists (printf "static%s" $webp)) }}<source srcset="{{ partial "link.html" $webp }}" type="image/webp">{{ end }}<img src="{{ partial "link.html" $logo }}" alt="{{ site.Params.name }}" width="{{ site.Params.logo.width }}" height="{{ site.Params.logo.height }}" fetchpriority="high"></picture>
     </a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
       <span class="nav-toggle-bars" aria-hidden="true"></span>

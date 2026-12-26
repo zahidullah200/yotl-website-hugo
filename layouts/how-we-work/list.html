@@ -2,7 +2,7 @@
 {{- /* How we work. Text: content/how-we-work/_index.md; steps and phases: data/workflow.yaml;
        quality checkpoints: content/safety-quality/_index.md (quality). The top image is the 3D
        scene in static/assets/js/process3d.js. */ -}}
-{{ partial "page-hero.html" (dict "page" . "art" "how-we-work" "three" "process3d") }}
+{{ partial "page-hero.html" (dict "page" . "art" "how-we-work" "three" "process3d" "poster" "scene-process.webp") }}
 {{- $p := .Params -}}
 {{- $w := hugo.Data.workflow -}}
 {{- $phaseClass := dict "blue" "plan" "navy" "secure" "orange" "build" "green" "handover" -}}

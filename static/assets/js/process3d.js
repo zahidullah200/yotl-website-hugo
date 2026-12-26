@@ -21,7 +21,9 @@ var PROCESS_SPEED = {
 };
 // =========================================================================
 
-window.addEventListener("load", function () {
+// Started by the scene loader in main.js once the page has loaded and this
+// picture is on screen (see "3D scenes" there).
+(window.yotlScene || function (f) { window.addEventListener("load", f); })(function () {
   "use strict";
   var box = document.getElementById("process3d");
   if (!box || !window.THREE) return;
@@ -48,7 +50,7 @@ window.addEventListener("load", function () {
   var group = new T.Group();
   scene.add(group);
   var canvas = renderer.domElement;
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, small ? 1.5 : 1.75));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, small ? 1.25 : 1.5));
   box.appendChild(canvas);
 
   scene.add(new T.HemisphereLight(0xdfe9ff, 0x0b2557, 0.95));

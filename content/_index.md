@@ -36,8 +36,25 @@ hero:
 intro:
   text: An infrastructure-first company. YOTL is an Afghan-registered company established to support licensed telecommunications operators with new tower infrastructure and related technical and logistical services.
 
+# The strip of short facts just under the top of the home page. Facts only.
+# "icon" is the small drawing (see the icon names in EDITING.md).
+trust:
+  - icon: shield
+    text: Afghan-registered company
+  - icon: clipboard
+    text: Corporate licence no. 115850
+  - icon: pin
+    text: "Service area: all 34 provinces"
+  - icon: tower
+    text: Six core services
+
 # The numbered delivery stages (the six gates, short names).
+# "icons" gives one small drawing per stage, in the same order.
 lifecycle:
+  icons: [clipboard, pin, civil, logistics, tower, check]
+  link:
+    label: See how we work
+    url: /how-we-work/
   eyebrow: The delivery lifecycle
   heading: Six gates from requirement to accepted site
   steps:
@@ -53,6 +70,8 @@ services_section:
   eyebrow: Services
   heading: What we do
   lead: Our primary focus is new tower and complete passive-site development. Maintenance and site sharing are follow-on services for the sites we deliver.
+  # The small link at the bottom of each service card.
+  more: Learn more
 
 # "Why YOTL" cards (after "What we do"). Every point comes from the business plan.
 # icon is one of the small drawings: shield, clipboard, check, tower, wrench, key
@@ -75,6 +94,7 @@ why:
 
 # Service-area band (links to the Coverage page).
 service_area:
+  eyebrow: Service area
   heading: Working across Afghanistan
   text: Our service area covers all of Afghanistan, all 34 provinces.
   link:
