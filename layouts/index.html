@@ -14,7 +14,7 @@
         {{ end }}
       </div>
     </div>
-    <div class="hero-art has-poster" data-scene="{{ partial "scene-src.html" "tower3d" }}" data-three="{{ "assets/vendor/three.min.js" | relURL }}">
+    <div class="hero-art has-poster" data-scene="{{ partial "scene-src.html" "tower3d" }}" data-three="{{ "assets/vendor/three.module.min.js" | relURL }}">
       <img class="scene-poster" src="{{ "assets/img/scene-tower.webp" | relURL }}" width="701" height="702" alt="" fetchpriority="high" decoding="async">
       <div id="tower3d" class="tower3d" hidden role="img" aria-label="{{ .Params.hero.tower_label }}" data-replay-label="{{ .Params.hero.replay_label | default "Replay tower build animation" }}"></div>
       <svg viewBox="0 0 320 320" class="hero-svg" aria-hidden="true">

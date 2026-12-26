@@ -54,9 +54,17 @@
       s.onerror = function () {};
       document.head.appendChild(s);
     }
+    // three.js is loaded as a modern JavaScript module (import), once for the whole page.
+    // The scene files use it through window.THREE.
     function three(src, done) {
       if (window.THREE) return done();
-      if (!threeLoading) { threeLoading = []; load(src, function () { threeLoading.forEach(function (f) { f(); }); }); }
+      if (!threeLoading) {
+        threeLoading = [];
+        import(new URL(src, document.baseURI).href).then(function (mod) {
+          window.THREE = mod;
+          threeLoading.forEach(function (f) { f(); });
+        }, function () { /* three.js could not load: the still picture stays */ });
+      }
       threeLoading.push(done);
     }
     window.yotlScene = function (init) { init(); };

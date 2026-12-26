@@ -7,7 +7,7 @@
       <h1>{{ $p.Title }}</h1>
       {{ with $p.Params.lead }}<p class="lead">{{ . }}</p>{{ end }}
     </div>
-    {{ if .three }}<div class="page-hero-3d has-poster" data-scene="{{ partial "scene-src.html" .three }}" data-three="{{ "assets/vendor/three.min.js" | relURL }}">
+    {{ if .three }}<div class="page-hero-3d has-poster" data-scene="{{ partial "scene-src.html" .three }}" data-three="{{ "assets/vendor/three.module.min.js" | relURL }}">
       {{ with .poster }}<img class="scene-poster" src="{{ printf "assets/img/%s" . | relURL }}" width="780" height="600" alt="" decoding="async">{{ end }}
       <div id="{{ .three }}" class="scene3d" hidden role="img" aria-label="{{ $p.Params.scene_label }}"></div>
       {{ partial "hero-art.html" .art }}
