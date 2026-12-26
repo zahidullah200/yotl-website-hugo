@@ -17,6 +17,8 @@
 title: How we work
 description: How YOTL delivers a site, through six documented gates and a 14-step workflow, with controlled engineering and procurement.
 lead: A documented, gate-based workflow from the operator's requirement to an accepted, maintained site.
+# What screen readers say about the 3D picture at the top of the page.
+scene_label: Interactive 3D illustration of the six delivery gates as rising platforms joined by a glowing path, from survey to a finished tower. Drag to rotate.
 
 # Workflow section heading and intro.
 # The six delivery gates. "gate" is what must be true before the next stage starts.

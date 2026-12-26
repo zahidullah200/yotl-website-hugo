@@ -53,6 +53,15 @@ disableHugoGeneratorInject = true
 # Floating "Send an inquiry" button (bottom right, after scrolling down).
 # It opens the "Send an inquiry" box on the Contact page.
 # It is hidden on the Contact page. To switch it off, set show = false.
+# Contact band shown above the footer on pages that do not have their own
+# (not on Home, Services, Contact or the "page not found" page).
+[params.cta_band]
+  eyebrow = "Next step"
+  heading = "Planning a new site or need support?"
+  text = "Send your search ring, terms of reference or request for quotation. We confirm scope, site details and the approvals needed."
+  button = "Contact us"
+  link = "/contact/"
+
 [params.quote_button]
   show = true
   label = "Send an inquiry"

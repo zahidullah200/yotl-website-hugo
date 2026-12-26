@@ -70,6 +70,7 @@ If an item is ever marked as a placeholder, it shows a yellow
 | Licences and registration, qualification documents, six-month plan (About page) | `content/about/_index.md` |
 | "Why YOTL" cards and the "Working across Afghanistan" band (Home) | `content/_index.md` |
 | Floating "Send an inquiry" button | `hugo.toml` (`[params.quote_button]`) |
+| "Planning a new site or need support?" band above the footer | `hugo.toml` (`[params.cta_band]`) |
 | Registration line in the footer | `hugo.toml` (`[params.footer]`, `registration_line`) |
 | "Page not found" page | `content/not-found.md` |
 | Colours | `assets/css/main.css` (the THEME block at the very top) |
@@ -268,6 +269,7 @@ in three places. Change only the numbers, save, and reload the page.
   lights): open `static/assets/js/tower3d.js`. At the very top is a
   block called **SPEED**. Smaller numbers make it slower, and 0 stops that movement:
   - `BUILD_SECONDS`: how many seconds the opening "building the tower" animation takes (0 skips it and shows the finished tower)
+- **The 3D picture at the top of the How we work page** (six platforms joined by a glowing path): open `static/assets/js/process3d.js`. At the very top is a block called **PROCESS_SPEED**: `ROTATE` (turning), `TRAVEL` (the light moving along the path), `RINGS` (signal rings on the finished tower), `GLOW_OUT` (how slowly a platform stops glowing) and `BOB` (camera drift). Smaller numbers are slower; 0 stops that movement. The words screen readers hear are `scene_label` in `content/how-we-work/_index.md`.
 - **The drawing of the telecom site lower on the home page** builds itself step by step when it scrolls into view. Change how long that takes with `--scene-build-seconds` in the **MOTION SPEED** block at the top of `assets/css/main.css` (a plain number of seconds, 20 now). In the same block, `--scene-link-blink` sets the blink of the small lights on the mountain masts and `--scene-clouds` the drift of the clouds.
   - `ROTATE`: how fast the whole scene turns
   - `SIGNAL`: how fast the lights travel along the arcs
@@ -386,6 +388,6 @@ save, and try again more carefully.
 These folders make the website work. Do not change them:
 
 - `layouts` (the page designs)
-- `static/assets/js` and `static/assets/vendor` (the 3D scene and the map), except the SPEED block at the top of `tower3d.js`
+- `static/assets/js` and `static/assets/vendor` (the 3D scene and the map), except the SPEED block at the top of `tower3d.js` and the PROCESS_SPEED block at the top of `process3d.js`
 - `public`, `live-build`, `preview-build` and `resources` (made by Hugo every time; safe to delete)
 - `data/afghanistan_provinces.yaml` (province shapes)

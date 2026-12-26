@@ -9,5 +9,7 @@
   <link rel="icon" href="{{ "assets/img/favicon.svg" | relURL }}" type="image/svg+xml">
   {{ with resources.Get "css/main.css" }}{{ if $prod }}{{ with . | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">{{ end }}{{ else }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end }}{{ end }}
   <script src="{{ "assets/js/main.js" | relURL }}?v={{ (os.Stat "static/assets/js/main.js").ModTime.Unix }}" defer></script>
+  {{ if eq $page.Section "how-we-work" }}<script src="{{ "assets/vendor/three.min.js" | relURL }}" defer></script>
+  <script src="{{ "assets/js/process3d.js" | relURL }}?v={{ (os.Stat "static/assets/js/process3d.js").ModTime.Unix }}" defer></script>{{ end }}
   {{ if $page.IsHome }}<script src="{{ "assets/vendor/three.min.js" | relURL }}" defer></script>
   <script src="{{ "assets/js/tower3d.js" | relURL }}?v={{ (os.Stat "static/assets/js/tower3d.js").ModTime.Unix }}" defer></script>{{ end }}

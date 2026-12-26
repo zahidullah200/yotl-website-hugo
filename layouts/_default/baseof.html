@@ -12,6 +12,18 @@
   {{ partial "header.html" . }}
   <main id="main" tabindex="-1">
     {{ block "main" . }}{{ end }}
+    {{- if and (ne .Kind "404") (ne .Section "contact") (not .Params.cta) }}{{ with site.Params.cta_band }}
+    <section class="section cta cta-band" aria-labelledby="cta-band-h">
+      <div class="container cta-inner">
+        <div>
+          <p class="eyebrow">{{ .eyebrow }}</p>
+          <h2 id="cta-band-h">{{ .heading }}</h2>
+          <p>{{ .text }}</p>
+        </div>
+        <a class="btn btn-primary" href="{{ partial "link.html" .link }}">{{ .button }}</a>
+      </div>
+    </section>
+    {{- end }}{{ end }}
   </main>
   {{ partial "footer.html" . }}
   {{- with site.Params.quote_button }}{{ if and .show (ne $.Section "contact") }}
