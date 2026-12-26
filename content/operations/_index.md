@@ -17,6 +17,8 @@
 title: Operations and maintenance
 description: How YOTL delivers SLA-led preventive and corrective maintenance after handover.
 lead: Preventive and corrective maintenance driven by each operator's SLA, with evidence behind every ticket closure.
+# What screen readers say about the 3D picture at the top of the page.
+scene_label: Interactive 3D illustration of a service visit to a tower site, with a technician, checked equipment and a monitoring screen. Drag to rotate.
 
 # Opening paragraphs.
 paragraphs:

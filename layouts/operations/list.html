@@ -1,6 +1,7 @@
 {{ define "main" }}
-{{- /* Operations. Text: content/operations/_index.md; cards: data/maintenance.yaml. */ -}}
-{{ partial "page-hero.html" (dict "page" . "art" "operations") }}
+{{- /* Operations. Text: content/operations/_index.md; cards: data/maintenance.yaml.
+       The top image is the 3D scene in static/assets/js/ops3d.js. */ -}}
+{{ partial "page-hero.html" (dict "page" . "art" "operations" "three" "ops3d") }}
 {{- $p := .Params -}}
 <section class="section bg-blueprint">
   <div class="container">
