@@ -39,6 +39,7 @@
     </ul>
     <div class="notice org-notice"><p>{{ .control_note }}</p></div>
     <p class="muted small">{{ .structure_note }}</p>
+    {{ with .teams_link }}<p><a class="text-link" href="{{ partial "link.html" .url }}">{{ .label }}</a></p>{{ end }}
   </div>
 </section>
 {{ end }}

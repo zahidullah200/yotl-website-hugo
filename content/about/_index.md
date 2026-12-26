@@ -94,22 +94,36 @@ organization_heading: How we are organized
 organization_intro: Six departments report to the Deputy Director / Vice President.
 
 # Six-month mobilization plan. "month" is the short label, "name" the step.
+# Six-month plan. Each month has a name, what is done (text) and what it produces (output).
 mobilization:
+  output_label: Output
   heading: Six-month mobilization plan
   lead: "Our indicative plan for the first six months:"
   steps:
     - month: M1
       name: Legal and readiness
+      text: "Complete the corporate file, confirm ATRA requirements, submit the applicable licence documents, assign leads and verify funding and capacity."
+      output: "A submission-ready file; no regulated work until authorization is issued."
     - month: M2
       name: Operator outreach
+      text: "Submit the profile, plan, organization chart, role profiles and evidence to target operators; follow up on RFQs, terms of reference and vendor requirements."
+      output: "Vendor applications and a documented pipeline."
     - month: M3
       name: Site pipeline
+      text: "Review search rings, candidates, access, land, utilities and security; submit TSSRs; confirm site and preliminary design."
+      output: "Operator-reviewed candidates with a documented rights and approval path."
     - month: M4
       name: Award and supply
+      text: "Secure award and approvals; finalize drawings, design and BOQ; qualify contractors; approve ITP and HSE plans; procure and mobilize."
+      output: "An authorized contract and approved-for-construction package."
     - month: M5
       name: Construction
+      text: "Build foundations, tower, compound, earthing and power; document hold points, tests, progress and materials."
+      output: "Verified works ready for inspection and commissioning."
     - month: M6
-      name: Acceptance
+      name: Acceptance and O&M
+      text: "Finish tests, snags and as-builts; submit the dossier; obtain written acceptance; activate contracted O&M and SLA."
+      output: "First accepted sites, subject to approvals and award."
   note: Indicative target, conditional on licence issuance, operator qualification and award, land access, materials and site approvals. No completion or award is guaranteed.
 
 leadership_link:

@@ -25,6 +25,40 @@
   </div>
 </section>
 {{ end }}
+{{ with $p.teams }}
+<section class="section section-alt" id="teams" aria-labelledby="teams-h">
+  <div class="container">
+    {{ with .eyebrow }}<p class="eyebrow">{{ . }}</p>{{ end }}
+    <h2 id="teams-h">{{ .heading }}</h2>
+    <p class="section-lead">{{ .lead }}</p>
+    <ul class="card-grid card-grid-tight icon-cards teams-grid">
+      {{ range .items }}<li class="card card-accent"><span class="card-icon" aria-hidden="true"><svg><use href="#i-{{ .icon | default "check" }}"/></svg></span><h3>{{ .name }}</h3><p>{{ .text }}</p></li>{{ end }}
+    </ul>
+    {{ with .evidence }}
+    <div class="evidence-panel">
+      <h3 class="evidence-h">{{ .heading }}</h3>
+      <div class="evidence-parts">
+        {{ range .parts }}<div class="evidence-part"><span class="card-icon" aria-hidden="true"><svg><use href="#i-{{ .icon | default "check" }}"/></svg></span><div><h4>{{ .name }}</h4><p>{{ .text }}</p></div></div>
+        {{ end }}
+      </div>
+    </div>
+    {{ end }}
+    {{ with .note }}<p class="mob-note">{{ . }}</p>{{ end }}
+  </div>
+</section>
+{{ end }}
+{{ with $p.measures }}
+<section class="section" id="measures" aria-labelledby="measures-h">
+  <div class="container">
+    {{ with .eyebrow }}<p class="eyebrow">{{ . }}</p>{{ end }}
+    <h2 id="measures-h">{{ .heading }}</h2>
+    <ul class="card-grid card-grid-tight icon-cards quality-grid measure-grid">
+      {{ range .items }}<li class="card card-accent"><span class="card-icon" aria-hidden="true"><svg><use href="#i-{{ .icon | default "check" }}"/></svg></span><h3>{{ .name }}</h3><p>{{ .text }}</p></li>{{ end }}
+    </ul>
+    {{ with .callout }}<div class="sla-callout"><span class="card-icon" aria-hidden="true"><svg><use href="#i-check"/></svg></span><div><h3>{{ .name }}</h3><p>{{ .text }}</p></div></div>{{ end }}
+  </div>
+</section>
+{{ end }}
 <section class="section section-alt bg-stripes">
   <div class="container prose">
     <h2>{{ $p.measurable.heading }}</h2>

@@ -75,3 +75,8 @@ departments:
       - Legal, licensing and regulatory affairs
       - Risk, ethics and compliance checks
       - Training, incidents and corrective actions
+
+# Link under the departments to the field teams section on the Operations page.
+teams_link:
+  label: Field teams and delivery readiness
+  url: /operations/#teams

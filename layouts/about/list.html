@@ -97,7 +97,8 @@
     <h2 id="mob-h">{{ .heading }}</h2>
     <p>{{ .lead }}</p>
     <ol class="mob-plan">
-      {{ range .steps }}<li><span class="mob-month">{{ .month }}</span><span class="mob-name">{{ .name }}</span></li>
+      {{- $out := .output_label | default "Output" }}
+      {{ range .steps }}<li><span class="mob-month">{{ .month }}</span><span class="mob-name">{{ .name }}</span>{{ with .text }}<span class="mob-text">{{ . }}</span>{{ end }}{{ with .output }}<span class="mob-out"><strong>{{ $out }}:</strong> {{ . }}</span>{{ end }}</li>
       {{ end }}
     </ol>
     <p class="mob-note">{{ .note }}</p>
