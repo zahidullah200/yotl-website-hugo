@@ -156,7 +156,7 @@ p { margin: 0 0 1em; }
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
 @media (max-width: 860px) { .split, .two-col { grid-template-columns: 1fr; } }
 
-.lifecycle { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; grid-template-columns: repeat(7, 1fr); gap: .6rem; counter-reset: none; }
+.lifecycle { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: .6rem; counter-reset: none; }
 .lifecycle li { background: var(--blue-50); border-radius: var(--radius); padding: 1rem .85rem; font-weight: 600; color: var(--navy); font-size: .95rem; border-top: 3px solid var(--orange); }
 .num { display: inline-grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: var(--navy); color: #fff; font-weight: 700; font-size: .85rem; margin-bottom: .5rem; flex: none; }
 .lifecycle .num { display: grid; }
@@ -608,3 +608,58 @@ a.social-btn:hover { background: var(--blue); color: #fff; }
 @keyframes sb-blink { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
 .scene-clouds { animation: sb-clouds var(--scene-clouds) ease-in-out infinite alternate; }
 @keyframes sb-clouds { to { transform: translateX(40px); } }
+
+/* ===== Company content (December 2026 update) ===== */
+/* Pashto and Dari names (right to left). */
+.footer-reg { font-size: .85rem; opacity: .85; margin-top: .4rem; }
+.footer-local, .local-name { font-family: "Noto Naskh Arabic", "Segoe UI", Tahoma, Arial, sans-serif; line-height: 1.7; }
+.footer-local { font-size: 1rem; margin: .35rem 0 0; text-align: left; }
+.fact-card dd.local-name { font-size: 1.05rem; text-align: left; }
+
+/* Leadership: executives with initials, and department cards. */
+.exec-grid { list-style: none; padding: 0; margin: 1.25rem 0 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.4rem; }
+@media (max-width: 820px) { .exec-grid { grid-template-columns: 1fr; } }
+.exec-card { display: flex; gap: 1.25rem; align-items: flex-start; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.6rem; box-shadow: var(--shadow); }
+.monogram { flex: none; display: grid; place-items: center; width: 5.5rem; height: 5.5rem; border-radius: 50%; background: var(--navy); color: #fff; font-weight: 800; font-size: 1.7rem; letter-spacing: .04em; box-shadow: 0 0 0 4px #fff, 0 0 0 7px var(--orange); }
+.exec-card .team-name { font-size: 1.3rem; margin: 0 0 .5rem; }
+.team-text { margin: 0; color: var(--ink); }
+@media (max-width: 480px) { .exec-card { flex-direction: column; } }
+.dept-grid { list-style: none; padding: 0; margin: 1.25rem 0 1.5rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1.1rem; }
+.dept-card h3 { font-size: 1.1rem; margin-bottom: .3rem; }
+.dept-card .dept-lead { color: var(--orange-dark); font-weight: 700; font-size: .92rem; margin: 0 0 .6rem; }
+.dept-tasks { margin: 0; padding-left: 1.1rem; color: var(--muted); font-size: .95rem; }
+.dept-tasks li { margin: .2rem 0; }
+.org-notice { margin-bottom: .75rem; }
+
+/* Services: number and label above each name; commercial models. */
+.service-tag { margin: 0 0 .3rem; font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--orange-dark); }
+.service-num { display: inline-block; background: var(--navy); color: #fff; border-radius: 6px; padding: .05rem .4rem; margin-right: .35rem; letter-spacing: .04em; }
+.model-grid, .gate-grid { list-style: none; padding: 0; margin: 1.25rem 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; }
+@media (max-width: 900px) { .model-grid, .gate-grid { grid-template-columns: 1fr; } }
+.model-grid h3, .gate-card h3 { font-size: 1.15rem; margin-bottom: .4rem; }
+.gate-grid { margin-bottom: 1.5rem; }
+.gate-card { display: flex; flex-direction: column; gap: .4rem; }
+.gate-card p { margin: 0; }
+.gate-card .gate-label { margin-top: auto; padding-top: .6rem; border-top: 1px dashed var(--line); color: var(--navy); }
+.quality-grid { margin-bottom: 1.5rem; }
+
+/* About: six-month mobilization plan. */
+.mob-plan { list-style: none; padding: 0; margin: 1rem 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: .6rem; }
+@media (max-width: 900px) { .mob-plan { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 520px) { .mob-plan { grid-template-columns: repeat(2, 1fr); } }
+.mob-plan li { background: var(--blue-50); border-radius: var(--radius); padding: .9rem .8rem; display: grid; gap: .3rem; }
+.mob-month { font-weight: 800; color: var(--orange-dark); font-size: .9rem; }
+.mob-name { font-weight: 600; color: var(--navy); }
+.mob-note { font-size: .92rem; color: var(--muted); font-style: italic; max-width: 60rem; }
+
+/* Contact: inquiry box and phone lists. */
+.inquiry-sub { font-size: 1.05rem; margin: 1.4rem 0 .5rem; }
+.phone-list { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.phone-list a { display: inline-block; padding: .45rem .9rem; border: 1px solid var(--line); border-radius: 999px; font-weight: 600; text-decoration: none; color: var(--navy); background: var(--bg-alt); }
+.phone-list a:hover { border-color: var(--blue); color: var(--blue); }
+.phone-list-plain { display: grid; gap: .2rem; margin: 0 0 .5rem; }
+.phone-list-plain a { padding: 0; border: 0; background: none; text-decoration: underline; font-weight: 400; color: inherit; }
+.doc-list li { flex-wrap: nowrap; }
+.doc-list li > span { flex: 1; min-width: 0; }
+.quality-grid { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 820px) { .quality-grid { grid-template-columns: 1fr; } }

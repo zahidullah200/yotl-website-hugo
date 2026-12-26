@@ -1,0 +1,4 @@
+# Settings used only by "hugo server" on your own computer.
+# They keep the local address simple: http://localhost:1313/
+# The real web address is baseURL in hugo.toml (one folder up).
+baseURL = "http://localhost:1313/"

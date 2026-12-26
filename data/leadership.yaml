@@ -1,10 +1,9 @@
-# LEADERSHIP TEAM (item B).
+# LEADERSHIP (organization chart, December 2026).
 # Used on: the Leadership page (About > Leadership).
-# Each person is one item under "members". To add a person, copy one whole
-# item (from "- dummy:" down to "bio:") and paste it at the end of the list.
-# To remove a person, delete all the lines of their item.
-# Roles come from the business plan (section 13). Do not add contact details,
-# qualifications or years of experience until approved details are provided.
+# Each person is one item under "members". "initials" are shown in the round
+# badge (no photos are used). To add a person, copy one whole item (from
+# "- name:" down to "text:") and paste it at the end of the list.
+# Do not add contact details or qualifications that are not approved.
 #
 # HOW TO EDIT (read this first)
 #   - Only change the text AFTER the colon. Never change the word before it.
@@ -16,28 +15,13 @@
 #     put the whole text in double quotes: text: "Note: like this"
 #   - Lines starting with # are notes for you. The website ignores them.
 #   - Save the file. The page reloads by itself while "hugo server" is running.
-#   - "dummy: true" means the item is a PLACEHOLDER (not approved yet). It shows a
-#     yellow "Placeholder" badge in the preview and blocks the live build. When the
-#     text is approved, change it to "dummy: false". "needs_approval: true" works the same.
 
 members:
-  - dummy: true
-    name: Name Surname
-    role: CEO / General Manager
-    responsibility: Overall accountability, strategy, external relations and major approvals.
-    bio: Biography to be added.
-  - dummy: true
-    name: Name Surname
-    role: Technical Director
-    responsibility: Engineering standards, design approval and technical authority.
-    bio: Biography to be added.
-  - dummy: true
-    name: Name Surname
-    role: Project and Rollout Manager
-    responsibility: Schedule, sites, subcontractors, reporting and acceptance.
-    bio: Biography to be added.
-  - dummy: true
-    name: Name Surname
-    role: HSE and QA/QC Lead
-    responsibility: Safety and quality systems, audits, inspection and test records, and corrective actions.
-    bio: Biography to be added.
+  - name: Mohammad Asif Arifzai
+    initials: MA
+    role: Director / President
+    text: "Previously held leadership positions in Afghanistan's TTSP sector. Leads strategy, operator and regulator relations, delegated approvals, investment priorities and company-wide performance oversight."
+  - name: Mohammad Zarif Arifzai
+    initials: MZ
+    role: Deputy Director / Vice President
+    text: "Previously held leadership positions in Afghanistan's TTSP sector. Coordinates the six departments, site rollout, field mobilization, client requirements and operational risk escalation."

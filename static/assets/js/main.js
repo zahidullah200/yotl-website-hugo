@@ -149,24 +149,9 @@
   });
 })();
 
-// Request-a-quote form and floating "Request a quote" button.
+// Floating "Send an inquiry" button.
 (function () {
   "use strict";
-
-  // The form is a placeholder until a form service is connected
-  // (see content/contact/_index.md). Until then, pressing the button only
-  // shows a note: nothing is sent and nothing goes into the address bar.
-  var form = document.querySelector(".quote-form");
-  if (form && form.getAttribute("data-connected") !== "yes") {
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var status = form.querySelector(".form-status");
-      if (status) {
-        status.textContent = status.getAttribute("data-not-connected");
-        status.hidden = false;
-      }
-    });
-  }
 
   // Floating button: appears after the visitor scrolls down a little,
   // and stays hidden on the Contact page itself.

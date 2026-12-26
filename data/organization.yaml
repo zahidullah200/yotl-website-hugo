@@ -1,0 +1,70 @@
+# ORGANIZATION STRUCTURE (organization chart, December 2026).
+# Used on: the Leadership page (department cards) and the About page (short list).
+# These are departments and lead roles, not a list of current staff.
+#
+# HOW TO EDIT (read this first)
+#   - Only change the text AFTER the colon. Never change the word before it.
+#   - Keep the spaces at the start of each line exactly as they are.
+#     YAML uses those spaces to know what belongs together. Use spaces, never Tab.
+#   - A line that starts with a dash "- " is one item in a list. To add an item,
+#     copy a whole item (every line of it) and paste it below, then edit it.
+#   - If your text contains a colon ":" or starts with a quote or a symbol,
+#     put the whole text in double quotes: text: "Note: like this"
+#   - Lines starting with # are notes for you. The website ignores them.
+#   - Save the file. The page reloads by itself while "hugo server" is running.
+
+heading: Organization structure
+reporting_line: All six department leads report to the Deputy Director / Vice President.
+control_note: The Director and Deputy Director approve within assigned limits. Finance, HSE, quality and legal may escalate directly to either executive. Purchasing, verification and payment are kept separate.
+structure_note: This is the company's functional structure; it is not a list of current staff.
+lead_label: "Lead:"
+
+departments:
+  - name: Commercial and Site Development
+    lead: Commercial Lead
+    tasks:
+      - Operator accounts and vendor qualification
+      - RFQs, bids, tenders and contracts
+      - Search rings, surveys and candidate sites
+      - Land rights, leases and permits
+      - Business development and co-location
+  - name: Engineering and Project Delivery
+    lead: Technical Lead
+    tasks:
+      - Technical design, BOQ and engineering review
+      - PMO, rollout and project controls
+      - Civil and tower engineering
+      - Electrical, mechanical, power and earthing
+      - Construction, testing and handover
+  - name: Asset Operations and Maintenance
+    lead: O&M Coordinator / Manager
+    tasks:
+      - NOC monitoring and incident coordination
+      - Regional field teams and service response
+      - Preventive and corrective maintenance
+      - Power, fuel and site availability
+      - Asset records, uptime and SLA performance
+  - name: Procurement and Supply Chain
+    lead: Supply Officer
+    tasks:
+      - Sourcing, quotations and procurement plan
+      - Vendor and contractor qualification
+      - Purchasing and supplier contracts
+      - Warehouse, spares and inventory
+      - Fleet, transport and site mobilization
+  - name: Finance and Corporate Services
+    lead: Finance Lead
+    tasks:
+      - Accounting, tax and financial reporting
+      - Treasury, budgeting and cost control
+      - Payments and internal control
+      - HR, payroll and administration
+      - IT, records and document control
+  - name: Assurance and Regulatory Affairs
+    lead: HSE / QA Lead
+    tasks:
+      - Health, safety, security and environment
+      - QA/QC inspections and technical assurance
+      - Legal, licensing and regulatory affairs
+      - Risk, ethics and compliance checks
+      - Training, incidents and corrective actions

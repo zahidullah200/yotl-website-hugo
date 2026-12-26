@@ -1,45 +1,42 @@
 ---
 # FAQ page text (address: /faq/).
-# Each question has a "question" line and an "answer" line. The answers are
-# taken from the business plan. To add a question, copy a whole item (from the
-# dash to the end of its answer), paste it below and edit it.
+# Each question is one item: copy "- question:" and its "answer:" line together.
 #
 # HOW TO EDIT (read this first)
 #   - Only change the text AFTER the colon. Never change the word before it.
 #   - Keep the spaces at the start of each line exactly as they are.
 #     YAML uses those spaces to know what belongs together. Use spaces, never Tab.
-#   - A line that starts with a dash "- " is one item in a list.
+#   - A line that starts with a dash "- " is one item in a list. To add an item,
+#     copy a whole item (every line of it) and paste it below, then edit it.
 #   - If your text contains a colon ":" or starts with a quote or a symbol,
 #     put the whole text in double quotes: text: "Note: like this"
 #   - Lines starting with # are notes for you. The website ignores them.
 #   - Save the file. The page reloads by itself while "hugo server" is running.
 
 title: Frequently asked questions
-description: Answers about YOTL's scope, how to engage, prequalification, safety, maintenance and service levels.
-lead: Short answers about our scope, how to work with us, safety and maintenance.
-
+description: Answers about YOTL's services, scope, authorization, service area and how to get in touch.
+lead: Short answers about our services, scope, safety and how to work with us.
 questions:
   - question: What does YOTL do?
-    answer: 'We deliver and support telecom towers and sites for licensed operators: site acquisition and survey, civil works, tower erection, power systems, grounding, co-location, installation support where it is within licensed scope, and operations and maintenance.'
+    answer: "YOTL is an infrastructure-first company. Our primary focus is new tower and complete passive-site development: new tower construction, site acquisition and engineering, and power and passive systems. Tower leasing and co-location, operations and maintenance, and procurement and logistics support the sites we deliver."
   - question: Who do you work with?
-    answer: Licensed mobile network operators, and the suppliers and subcontractors who support their rollouts. Suppliers and subcontractors go through our approved vendor register, with due diligence on technical capability and HSE record.
+    answer: Licensed telecommunications operators, and the suppliers and subcontractors who support their rollouts. We qualify suppliers and contractors before any award.
   - question: Where do you work?
     answer: Our service area covers all of Afghanistan, all 34 provinces.
-  - question: How is YOTL authorized?
-    answer: We keep corporate registration, telecom-sector authorization and project-specific operator approval clearly separate. Our business category is Telecom Technical Service Provider (TTSP), Grade A scope, subject to issued ATRA authorization. A licence is never treated as a substitute for site-specific approvals, terms of reference, land rights or technical acceptance.
-  - question: How do we start working with YOTL?
-    answer: Send us your search ring, coordinates or site list, your terms of reference or RFQ documents, and your vendor registration or prequalification checklist. We review the requirement, confirm the scope and reply in writing.
-  - question: Can you complete our vendor registration or prequalification?
-    answer: Yes. Completing operator vendor and prequalification processes is one of our objectives. Send us your checklist and we will prepare the operator prequalification file before any RFQ or award.
+  - question: What is YOTL's licence and registration status?
+    answer: YOTL is pursuing ATRA Grade-A TTSP authorization. Regulated work is carried out only under a valid issued authorization and operator-specific written approvals. YOTL is registered with the Central Business Registry and Intellectual Property Directorate General (corporate licence no. 115850, registration no. 193046).
+  - question: Do you do active network work such as BTS, radio or fiber?
+    answer: BTS, radio, microwave, spectrum configuration and fiber work is undertaken only when expressly authorized and within the operator-approved scope.
+  - question: How can operators work with YOTL?
+    answer: "Through three commercial models: build-to-suit (we develop operator-approved new sites and towers with defined milestones and acceptance), infrastructure lease (tower and site rental and permitted co-location where authorization, structural capacity and the contract allow), and OPEX and support (agreed maintenance and field services)."
   - question: When does work start on site?
-    answer: Only after written approval or award. No permanent works are mobilized on verbal discussions alone, and every site passes through documented regulatory, commercial, engineering, HSE, quality and acceptance gates.
+    answer: Only after written approval or award. No irreversible site or construction commitment is made without the applicable written operator approval, land/access basis and required permits.
   - question: How do you manage safety?
-    answer: Through an HSE policy and a responsible officer, site-specific risk assessments and job safety analysis, toolbox talks, incident reporting and stop-work authority, with specific controls for work at height, lifting, electrical work, security and the environment. No schedule or commercial target overrides safe work practices.
-  - question: Do you offer maintenance and service levels?
-    answer: Yes. Our OPEX and managed services cover preventive and corrective maintenance, power assurance, site access, field response, inspections, spares and logistics, ticketing and reporting, all under the SLA, preventive-maintenance schedule and escalation agreed in each contract, with 24/7 escalation where the contract requires it.
-  - question: Can a tower be shared by more than one operator?
-    answer: Yes, where it is structurally and contractually approved. Co-location depends on loading, RF non-interference, access, the SLA and a site-sharing agreement.
-
+    answer: No schedule or commercial target overrides safe work practices, and everyone on site has stop-work authority. We apply specific controls for work at height, lifting and excavation, electrical safety, and the environment and community.
+  - question: Do you offer maintenance after handover?
+    answer: Yes. Our post-handover model is to prevent (scheduled inspections and maintenance), respond (ticketing, dispatch and restoration under the agreed SLA) and improve (root-cause analysis and performance reporting). SLA targets are set by contract.
+  - question: How do I contact YOTL?
+    answer: Use the email address or one of the phone numbers on the Contact page. It also has a ready-made email template for inquiries.
 closing:
   text: Have another question?
   button:

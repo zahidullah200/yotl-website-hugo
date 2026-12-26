@@ -1,7 +1,9 @@
-# SERVICES (business plan section 4).
+# SERVICES (business plan and corporate profile, December 2026).
 # Used on: the Services page and the service cards on the home page.
 # "id" is the link anchor (for example /services/#power). Do not change it.
-# "picture" chooses the drawing: tower, pin, civil, power, bolt, share, antenna, wrench
+# "number" is the small number shown on the card, "tag" the small label above the name.
+# "picture" chooses the drawing: tower, pin, power, share, wrench, logistics
+# (also available: civil, bolt, antenna).
 #
 # HOW TO EDIT (read this first)
 #   - Only change the text AFTER the colon. Never change the word before it.
@@ -16,42 +18,38 @@
 
 services:
   - id: towers
+    number: "01"
+    tag: Core offer
     picture: tower
-    name: Tower and passive infrastructure
-    summary: Greenfield self-support towers, monopoles and other operator-approved structures, with foundations, compounds, fencing, cable support and passive infrastructure.
-    control: Operator terms of reference, structural design, site approval and applicable ATRA requirements.
+    name: New tower construction
+    summary: Self-supporting towers, monopoles and other approved structures; foundation works, erection, compounds, fencing, access and drainage.
   - id: site-acquisition
+    number: "02"
+    tag: Pre-build
     picture: pin
-    name: Site acquisition and survey
-    summary: Candidate identification, coordinates, access, land and lease support, technical site survey reports (TSSR) and site-readiness documentation.
-    control: Written operator search criteria and documented land rights.
-  - id: civil
-    picture: civil
-    name: Civil works
-    summary: Foundations, RCC slabs, shelter and equipment space, fencing and boundaries, drainage and access works.
-    control: Approved drawings, bill of quantities and QA/QC hold points.
+    name: Site acquisition and engineering
+    summary: Candidate identification, site surveys, technical site survey reports (TSSR), land and access coordination, feasibility, design and bills of quantities (BOQs).
   - id: power
+    number: "03"
+    tag: Site readiness
     picture: power
-    name: Power systems
-    summary: Grid interfaces, solar PV, batteries, rectifiers and DC distribution, generator, ATS and fuel interfaces, and backup power as required.
-    control: Operator power design, electrical safety and acceptance tests.
-  - id: grounding
-    picture: bolt
-    name: Grounding and lightning protection
-    summary: Earthing, bonding, surge and lightning protection, with test records.
-    control: Telecom standards and operator specifications.
+    name: Power and passive systems
+    summary: Grid, solar PV, batteries, DC/rectifier, generator and transfer systems; load assessment, earthing, bonding, lightning protection and approved testing.
   - id: co-location
+    number: "04"
+    tag: Lifecycle
     picture: share
-    name: Tower sharing and co-location
-    summary: Space and infrastructure for one or more licensed operators where structurally and contractually approved.
-    control: Loading, RF non-interference, access, SLA and site-sharing agreement.
-  - id: installation
-    picture: antenna
-    name: Telecom installation support
-    summary: BTS/RAN, antennas, microwave and transmission or fiber-related work, when within licensed scope and the operator's terms of reference.
-    control: Confirmed authorization and operator-approved methods and equipment.
-  - id: opex
+    name: Tower leasing and co-location
+    summary: Build-to-suit and tower/site rental where authorized; structural loading and space assessments, shared access and site agreements.
+  - id: operations
+    number: "05"
+    tag: Lifecycle
     picture: wrench
-    name: OPEX and managed services
-    summary: Preventive and corrective maintenance, power assurance, site access, field response, tower and civil inspections, spares and logistics, ticketing and reporting.
-    control: SLA, preventive-maintenance schedule, ticketing and escalation.
+    name: Operations and maintenance
+    summary: SLA-led preventive and corrective maintenance, tower inspections, NOC ticketing, regional dispatch, energy/fuel controls and asset reporting.
+  - id: logistics
+    number: "06"
+    tag: Delivery enablement
+    picture: logistics
+    name: Procurement and logistics
+    summary: Supplier and contractor qualification, approved materials, heavy-equipment transport, warehouse/spares control and safe site mobilization.

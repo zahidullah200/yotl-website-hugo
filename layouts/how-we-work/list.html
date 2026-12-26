@@ -4,7 +4,27 @@
 {{- $p := .Params -}}
 {{- $w := hugo.Data.workflow -}}
 {{- $phaseClass := dict "blue" "plan" "navy" "secure" "orange" "build" "green" "handover" -}}
-<section class="section">
+{{ with $p.gates }}
+<section class="section" aria-labelledby="gates-h">
+  <div class="container">
+    <h2 id="gates-h">{{ .heading }}</h2>
+    <p class="section-lead">{{ .lead }}</p>
+    {{- $gl := .gate_label }}
+    <ol class="gate-grid">
+      {{ range $i, $g := .items }}
+      <li class="card gate-card">
+        <span class="num" aria-hidden="true">{{ add $i 1 }}</span>
+        <h3>{{ $g.name }}</h3>
+        {{ with $g.includes }}<p>{{ . }}</p>{{ end }}
+        <p class="gate-label"><strong>{{ $gl }}</strong> {{ $g.gate }}</p>
+      </li>
+      {{ end }}
+    </ol>
+    <div class="notice"><p>{{ .control }}</p></div>
+  </div>
+</section>
+{{ end }}
+<section class="section section-alt">
   <div class="container">
     <h2>{{ $p.workflow_heading }}</h2>
     <p class="section-lead">{{ $p.workflow_lead }}</p>
@@ -22,13 +42,14 @@
     </div>
   </div>
 </section>
-<section class="section section-alt">
+<section class="section">
   <div class="container split">
     <div>
       <h2>{{ $p.engineering_heading }}</h2>
       <ul class="checklist">
         {{ range $p.engineering }}<li><svg aria-hidden="true"><use href="#i-check"/></svg>{{ . }}</li>{{ end }}
       </ul>
+      {{ with $p.engineering_note }}<p class="muted">{{ . }}</p>{{ end }}
     </div>
     <div>
       <h2>{{ $p.procurement_heading }}</h2>

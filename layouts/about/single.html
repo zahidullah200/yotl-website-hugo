@@ -1,23 +1,44 @@
 {{ define "main" }}
-{{- /* Leadership page. Text: content/about/leadership.md; people: data/leadership.yaml. */ -}}
+{{- /* Leadership page. Text: content/about/leadership.md;
+       executives: data/leadership.yaml; departments: data/organization.yaml. */ -}}
 {{ partial "page-hero.html" (dict "page" . "art" "leadership") }}
-{{- $photo := .Params.photo_label -}}
-<section class="section">
+<section class="section" aria-labelledby="team-h">
   <div class="container">
-    <p class="section-lead">{{ .Params.intro }}</p>
-    <ul class="team-grid">
+    <h2 id="team-h">{{ .Params.team_heading }}</h2>
+    <ul class="exec-grid">
       {{ range hugo.Data.leadership.members }}
-      <li class="team-card">
-        <svg class="avatar" viewBox="0 0 120 120" role="img" aria-label="{{ $photo }}"><use href="#i-person"/></svg>
-        <div class="team-body">
+      <li class="exec-card">
+        <span class="monogram" aria-hidden="true">{{ .initials }}</span>
+        <div>
           <p class="team-role">{{ .role }}</p>
-          <h2 class="team-name">{{ .name }} {{ partial "ph.html" (dict "on" .dummy) }}</h2>
-          <p class="team-resp">{{ .responsibility }}</p>
-          <p class="team-bio">{{ .bio }}</p>
+          <h3 class="team-name">{{ .name }}</h3>
+          <p class="team-text">{{ .text }}</p>
         </div>
       </li>
       {{ end }}
     </ul>
   </div>
 </section>
+{{ with hugo.Data.organization }}
+<section class="section section-alt" aria-labelledby="org-h">
+  <div class="container">
+    <h2 id="org-h">{{ .heading }}</h2>
+    <p class="section-lead">{{ .reporting_line }}</p>
+    {{- $lead := .lead_label }}
+    <ul class="dept-grid">
+      {{ range .departments }}
+      <li class="card dept-card">
+        <h3>{{ .name }}</h3>
+        <p class="dept-lead">{{ $lead }} {{ .lead }}</p>
+        <ul class="dept-tasks">
+          {{ range .tasks }}<li>{{ . }}</li>{{ end }}
+        </ul>
+      </li>
+      {{ end }}
+    </ul>
+    <div class="notice org-notice"><p>{{ .control_note }}</p></div>
+    <p class="muted small">{{ .structure_note }}</p>
+  </div>
+</section>
+{{ end }}
 {{ end }}

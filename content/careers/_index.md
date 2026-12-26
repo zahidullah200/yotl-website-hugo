@@ -1,47 +1,33 @@
 ---
 # CAREERS page text (address: /careers/).
-# The role card and the application email are PLACEHOLDERS.
-# To add a real vacancy, replace the role below (or copy it to add more).
-# To show "no open roles", delete every role (from the dash down) and leave:
-#   roles: []
+# The email address comes from data/contact.yaml.
 #
 # HOW TO EDIT (read this first)
 #   - Only change the text AFTER the colon. Never change the word before it.
 #   - Keep the spaces at the start of each line exactly as they are.
 #     YAML uses those spaces to know what belongs together. Use spaces, never Tab.
-#   - A line that starts with a dash "- " is one item in a list. To add a role,
+#   - A line that starts with a dash "- " is one item in a list. To add an item,
 #     copy a whole item (every line of it) and paste it below, then edit it.
 #   - If your text contains a colon ":" or starts with a quote or a symbol,
 #     put the whole text in double quotes: text: "Note: like this"
 #   - Lines starting with # are notes for you. The website ignores them.
-#   - "dummy: true" means the item is a PLACEHOLDER (not approved yet). It shows a
-#     yellow "Placeholder" badge in the preview and blocks the live build.
+#   - Save the file. The page reloads by itself while "hugo server" is running.
 
 title: Careers
-description: Working at YOTL. Open roles and how to apply.
-lead: We are organized into technical, field, HSE and support teams. Open roles are listed here when they are available.
+description: Careers at YOTL. How to send your CV.
+lead: YOTL recruits against defined role profiles in engineering, field operations, procurement, finance and assurance as contracted work grows.
 
 teams_heading: Where people work at YOTL
 teams:
-  - Projects and rollout
-  - Civil and tower
-  - Power and electrical
-  - Operations and maintenance
-  - HSE and QA/QC
-  - Procurement and logistics
-
-roles_heading: Open roles
-roles:
-  - dummy: true
-    title: Role title to be added
-    team: Team to be added
-    location: Location to be added
-    text: A short description of the role and what it needs will appear here.
-no_roles: There are no open roles right now.
+  - Commercial and Site Development
+  - Engineering and Project Delivery
+  - Asset Operations and Maintenance
+  - Procurement and Supply Chain
+  - Finance and Corporate Services
+  - Assurance and Regulatory Affairs
 
 apply:
-  dummy: true
   heading: How to apply
-  text: 'Send your CV and a short cover note to:'
-  email: careers@example.com
+  text: "To be considered, email your CV with the role or discipline in the subject line to:"
+  button: Email your CV
 ---

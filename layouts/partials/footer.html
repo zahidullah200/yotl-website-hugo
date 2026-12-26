@@ -4,6 +4,9 @@
     <div>
       {{ partial "signature.html" "signature-footer" }}
       <p class="footer-legal">{{ $f.legal_line }}</p>
+      {{ with $f.registration_line }}<p class="footer-reg">{{ . }}</p>{{ end }}
+      {{ range hugo.Data.brand.local_names }}<p class="footer-local" lang="{{ .lang }}" dir="rtl">{{ .text }}</p>
+      {{ end }}
     </div>
     <nav aria-label="{{ $f.company_label }}">
       <h2 class="footer-heading">{{ $f.company_heading }}</h2>
@@ -21,13 +24,13 @@
     </nav>
     {{- $c := hugo.Data.contact }}
     <div class="footer-contact">
-      <h2 class="footer-heading">{{ $f.contact_heading }} {{ partial "ph.html" (dict "on" $c.dummy) }}</h2>
+      <h2 class="footer-heading">{{ $f.contact_heading }}</h2>
       <ul>
         {{ with $c.email }}<li><a href="mailto:{{ . }}">{{ . }}</a></li>{{ end }}
-        {{ with $c.phone }}<li>{{ if in (upper .) "X" }}{{ . }}{{ else }}<a href="tel:{{ replace . " " "" }}">{{ . }}</a>{{ end }}</li>{{ end }}
-        {{ with $c.address }}<li>{{ . }}</li>{{ end }}
+        {{ range $c.phones }}<li><a href="tel:{{ replace . " " "" }}">{{ . }}</a></li>
+        {{ end }}
+        {{ with $c.location }}<li>{{ . }}</li>{{ end }}
       </ul>
-      {{ partial "social.html" . }}
     </div>
   </div>
   <div class="container footer-base">

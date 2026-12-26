@@ -15,6 +15,7 @@
 
 # Page title and intro.
 title: Coverage
+description: YOTL's service area covers all of Afghanistan, all 34 provinces.
 lead: "YOTL's service area covers all of Afghanistan, all 34 provinces. Verified project locations will be shown here as they are delivered."
 
 # Texts around the map.

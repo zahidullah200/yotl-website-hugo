@@ -1,6 +1,6 @@
-# BRAND TEXT: tagline and signature block (item C).
+# BRAND TEXT: headline, slogan and signature block.
 # Used on: the home page (top) and the footer of every page.
-# Every entry is a placeholder until approved.
+# Source: YOTL business plan and corporate profile (December 2026).
 #
 # HOW TO EDIT (read this first)
 #   - Only change the text AFTER the colon. Never change the word before it.
@@ -12,27 +12,30 @@
 #     put the whole text in double quotes: text: "Note: like this"
 #   - Lines starting with # are notes for you. The website ignores them.
 #   - Save the file. The page reloads by itself while "hugo server" is running.
-#   - "dummy: true" means the item is a PLACEHOLDER (not approved yet). It shows a
-#     yellow "Placeholder" badge in the preview and blocks the live build. When the
-#     text is approved, change it to "dummy: false". "needs_approval: true" works the same.
 
 # Big headline on the home page.
 tagline:
-  dummy: true
-  text: Engineering the infrastructure behind connectivity.
+  text: Building the infrastructure that connects Afghanistan.
 
-# Signature block (sentence case). Line 1 is the small orange line above the
-# headline and the name in the footer. Lines 2 and 3 appear in the footer;
-# line 3 also appears under the home page headline.
+# Signature block. Line 1 is the small orange line above the headline and the
+# name in the footer. Line 2 appears in the footer. Line 3 (the slogan) appears
+# under the home page headline and in the footer.
 signature:
-  dummy: true
   lines:
-    - YOTL, telecom infrastructure
-    - Engineering the infrastructure behind connectivity.
-    - Infrastructure. Engineering. Connectivity.
+    - YOTL, telecom infrastructure and logistics
+    - Building the infrastructure that connects Afghanistan.
+    - Reliable Networks. Strong Infrastructure. Smart Logistics.
 
-# Supporting line under the home page headline. Draft, to review.
+# Supporting line under the home page headline.
 supporting_line:
-  dummy: true
-  status: to review
-  text: Building the foundations of reliable telecommunications infrastructure through engineering, infrastructure services and operational support.
+  text: New tower development and passive-site delivery, with power, project logistics and lifecycle operations support.
+
+# The company name in Pashto and Dari (shown right to left in the footer and on
+# the About page). "lang" tells browsers and screen readers which language it is.
+local_names:
+  - label: Pashto
+    lang: ps
+    text: د یاسر عمر شیرزاد مخابراتی او لوژیستیکی خدمتونو شرکت
+  - label: Dari
+    lang: fa-AF
+    text: شرکت مخابراتی و لوجستیکی یاسر عمر شیرزاد

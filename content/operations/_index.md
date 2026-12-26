@@ -15,6 +15,7 @@
 
 # Page title and intro.
 title: Operations and maintenance
+description: How YOTL delivers SLA-led preventive and corrective maintenance after handover.
 lead: Preventive and corrective maintenance driven by each operator's SLA, with evidence behind every ticket closure.
 
 # Opening paragraphs.
@@ -23,6 +24,20 @@ paragraphs:
   - Generator and power-system servicing follows manufacturer requirements and the operator's approved maintenance schedule rather than a single universal interval.
 
 # Bottom section.
+model:
+  heading: After handover
+  lead: "Our post-handover model has three parts. SLA targets are set by contract."
+  items:
+    - icon: calendar
+      name: Prevent
+      text: Scheduled inspections, and generator, battery, solar, tower and compound maintenance.
+    - icon: wrench
+      name: Respond
+      text: Ticketing, escalation, dispatch, restoration and corrective action under the agreed SLA.
+    - icon: gauge
+      name: Improve
+      text: Root-cause analysis, repeat-fault tracking, stock planning and performance reporting.
+
 measurable:
   heading: Measurable service
   text: SLA response and restoration targets are adopted from each operator contract. We keep an escalation matrix, a site and asset register, a maintenance calendar, fault history, evidence-based ticket closure and management reporting, so operators can measure availability, response, repeat faults and maintenance completion.

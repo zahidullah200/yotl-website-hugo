@@ -2,7 +2,7 @@
 {{- $prod := eq hugo.Environment "production" -}}
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ if not $page.IsHome }}{{ $p.Title }} | {{ end }}{{ site.Params.name }}, telecom infrastructure</title>
+  <title>{{ if not $page.IsHome }}{{ $p.Title }} | {{ end }}{{ index hugo.Data.brand.signature.lines 0 }}</title>
   <meta name="description" content="{{ $p.Description | default site.Params.short_description }}">
   {{ if not $prod }}<meta name="robots" content="noindex, nofollow">{{ end }}
   {{ if $prod }}<link rel="canonical" href="{{ $page.Permalink }}">{{ end }}

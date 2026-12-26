@@ -1,6 +1,6 @@
 ---
 # SERVICES page text (address: /services/).
-# The services themselves are in data/services.yaml.
+# The six services themselves are in data/services.yaml.
 #
 # HOW TO EDIT (read this first)
 #   - Only change the text AFTER the colon. Never change the word before it.
@@ -13,22 +13,27 @@
 #   - Lines starting with # are notes for you. The website ignores them.
 #   - Save the file. The page reloads by itself while "hugo server" is running.
 
-# Page title and intro.
 title: Services
-lead: Our service lines follow the passive-infrastructure lifecycle, from survey and site readiness to construction, power, handover and maintenance.
+description: YOTL's six service lines, from new tower construction and site engineering to power, co-location, maintenance, procurement and logistics.
+lead: Six service lines built around new tower and complete passive-site development, with maintenance and site sharing as follow-on services.
+notice: Regulated work is carried out only under a valid issued authorization and operator-specific written approvals. BTS, radio, microwave, spectrum configuration and fiber work is undertaken only when expressly authorized and within the operator-approved scope.
 
-# Blue notice box at the top.
-notice: We carry out only the activities permitted by our current ATRA authorization and the applicable operator contract. Active network equipment, spectrum or network configuration, fiber and transmission work is undertaken only where expressly authorized and included in the operator's scope.
+# Three commercial models.
+models:
+  heading: Three commercial models
+  lead: How operators can work with us.
+  items:
+    - name: Build-to-suit
+      text: We develop operator-approved new sites and towers, with defined construction milestones and acceptance.
+    - name: Infrastructure lease
+      text: Tower and site rental, and permitted co-location, where authorization, structural capacity and the contract allow.
+    - name: OPEX and support
+      text: Agreed maintenance and field services after handover, or under an independent service contract.
 
-# Label in front of each service's control line.
-control_label: 'Controlled by:'
-
-# Light blue box at the bottom.
 cta:
   heading: Need a site package scoped?
   text: Send us your search ring, terms of reference or request for quotation.
   button:
     label: Contact us
     link: /contact/
-
 ---

@@ -1,16 +1,10 @@
-# CONTACT DETAILS
-# Used on: the Contact page (the "Office details" card) and the footer.
-# Everything here is a PLACEHOLDER. The email uses example.com (a reserved
-# address that never reaches anyone) and the phone numbers use X's, so nobody
-# can call or write to them by mistake. The business plan lists personal phone
-# numbers and a personal email for the authorized representatives: they are NOT
-# published until the owner approves which official details the website shows.
+# CONTACT DETAILS (the company's published business-inquiry contacts).
+# Used on: the Contact page, the footer of every page and the Careers page.
 #
-# To put in the real details, replace the text after the colon, for example:
-#   email: info@your-domain.com
-#   phone: "+93 70 000 0000"
-# A phone number with X's is shown as plain text (not a link you can tap).
-# When everything here is approved, change dummy: true to dummy: false.
+# Phone numbers: write them the way people should read them, with the country
+# code, for example "+93 784 524 903". The website turns them into tap-to-call
+# links by itself (it removes the spaces).
+# To add a number, copy one "- " line and paste it below. To remove one, delete its line.
 #
 # HOW TO EDIT (read this first)
 #   - Only change the text AFTER the colon. Never change the word before it.
@@ -22,14 +16,11 @@
 #     put the whole text in double quotes: text: "Note: like this"
 #   - Lines starting with # are notes for you. The website ignores them.
 #   - Save the file. The page reloads by itself while "hugo server" is running.
-#   - "dummy: true" means the item is a PLACEHOLDER (not approved yet). It shows a
-#     yellow "Placeholder" badge in the preview and blocks the live build. When the
-#     text is approved, change it to "dummy: false". "needs_approval: true" works the same.
 
-dummy: true
-heading: Office details
-email: info@example.com
-phone: "+93 XX XXX XXXX"
-whatsapp: "+93 XX XXX XXXX"
-address: Office address to be added, Afghanistan
-hours: Office hours to be added
+heading: Business inquiries
+email: asifarifzai.af@gmail.com
+phones:
+  - "+93 784 524 903"
+  - "+93 748 633 746"
+  - "+1 920 713 3922"
+location: Afghanistan

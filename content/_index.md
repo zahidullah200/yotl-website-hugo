@@ -1,6 +1,6 @@
 ---
 # HOME PAGE text.
-# The headline, signature and supporting line are in data/brand.yaml.
+# The headline, slogan and supporting line are in data/brand.yaml.
 # Service cards come from data/services.yaml, values from data/values.yaml.
 #
 # HOW TO EDIT (read this first)
@@ -13,13 +13,10 @@
 #     put the whole text in double quotes: text: "Note: like this"
 #   - Lines starting with # are notes for you. The website ignores them.
 #   - Save the file. The page reloads by itself while "hugo server" is running.
-#   - "dummy: true" means the item is a PLACEHOLDER (not approved yet). It shows a
-#     yellow "Placeholder" badge in the preview and blocks the live build. When the
-#     text is approved, change it to "dummy: false". "needs_approval: true" works the same.
 
 # Browser tab title and the description search engines show.
 title: Home
-description: YOTL is an Afghanistan-based telecom infrastructure and logistics company focused on telecom towers, sites, power systems and maintenance.
+description: YOTL is an Afghan-registered telecom infrastructure and logistics company, focused on new tower and complete passive-site development for licensed operators in Afghanistan.
 
 # Top of the page (hero). Buttons: "label" is the text, "link" is where it goes.
 # tower_label is read aloud by screen readers for the 3D tower.
@@ -35,40 +32,28 @@ hero:
       link: /contact/
       style: ghost
 
-# Default intro paragraph under the headline. Live copy must not use the word "international".
+# Intro paragraph under the headline. Live copy must not use the word "international".
 intro:
-  text: 'YOTL is an Afghanistan-based telecom infrastructure and logistics company. We focus on the delivery and lifecycle support of telecom towers and sites for licensed operators: survey, civil works, tower erection, power systems, commissioning support and maintenance.'
+  text: An infrastructure-first company. YOTL is an Afghan-registered company established to support licensed telecommunications operators with new tower infrastructure and related technical and logistical services.
 
-# Item D: alternative intro wording. Draft for review only. It is NEVER shown on
-# the live site, only in a yellow review box in the preview.
-variants_heading: Draft intro variants (review only, never shown on the live site)
-intro_variants:
-  - id: international-standards
-    dummy: true
-    needs_approval: true
-    text: A telecom infrastructure company built to international engineering standards.
-    note: Draft wording for review. Confirm it is accurate before any use.
-
-# The numbered lifecycle steps.
+# The numbered delivery stages (the six gates, short names).
 lifecycle:
-  eyebrow: The passive-infrastructure lifecycle
-  heading: One partner from search ring to maintenance
+  eyebrow: The delivery lifecycle
+  heading: Six gates from requirement to accepted site
   steps:
-    - Opportunity and search-ring support
-    - Survey and site readiness
-    - Design and bill of quantities
-    - Civil and tower works
-    - Power and grounding
-    - Testing and handover
-    - OPEX and maintenance
+    - Qualify and receive requirement
+    - Survey and select candidate
+    - Engineer and obtain approvals
+    - Procure and mobilize
+    - Construct and inspect
+    - Test, accept and operate
 
 # Services section heading (the cards are in data/services.yaml).
 services_section:
   eyebrow: Services
   heading: What we do
-  lead: Tower and site delivery, power infrastructure and field services for licensed operators, carried out within the authorized scope and each operator's terms of reference.
+  lead: Our primary focus is new tower and complete passive-site development. Maintenance and site sharing are follow-on services for the sites we deliver.
 
-# "How we work" section with the green check list.
 # "Why YOTL" cards (after "What we do"). Every point comes from the business plan.
 # icon is one of the small drawings: shield, clipboard, check, tower, wrench, key
 why:
@@ -77,16 +62,16 @@ why:
   items:
     - icon: clipboard
       name: Documented gates
-      text: Every site passes regulatory, commercial, engineering, HSE, quality and acceptance gates, with records at each step.
+      text: Every site passes six delivery gates, from qualified requirement to accepted site, with records at each step.
     - icon: shield
       name: Safety first
-      text: No schedule or commercial target overrides safe work practices. Stop-work authority applies on every site.
+      text: No schedule or commercial target overrides safe work practices. Everyone on site has stop-work authority.
     - icon: check
       name: Operator-approved methods
-      text: We build to approved designs, operator terms of reference and agreed acceptance tests, within our authorized scope.
+      text: We build to approved designs, operator terms of reference and agreed acceptance tests.
     - icon: tower
       name: One lifecycle partner
-      text: From search ring and survey to construction, handover and maintenance, one team stays accountable.
+      text: From survey and engineering to construction, acceptance and maintenance, one team stays accountable.
 
 # Service-area band (links to the Coverage page).
 service_area:
@@ -96,14 +81,15 @@ service_area:
     label: See the coverage map
     url: /coverage/
 
+# "How we work" section with the green check list.
 how_we_work:
   eyebrow: How we work
   heading: Every site passes through documented gates
   paragraphs:
-    - Each tower is managed through documented regulatory, commercial, engineering, HSE, quality and acceptance gates. A Grade-A licence is never treated as a substitute for site-specific approvals, operator terms of reference, land rights or technical acceptance.
-    - No permanent works are mobilized on verbal discussions alone. Written approval or award comes first.
+    - Each tower is managed through documented gates, from the qualified requirement to the accepted site. Regulated work is carried out only under a valid issued authorization and operator-specific written approvals.
+    - No irreversible site or construction commitment is made without the applicable written operator approval, land/access basis and required permits.
   link:
-    label: See the 14-stage delivery workflow
+    label: See the delivery gates and workflow
     url: /how-we-work/
   checklist:
     - Clear customer requirement and approved location

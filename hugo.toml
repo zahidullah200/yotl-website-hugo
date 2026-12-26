@@ -14,8 +14,10 @@
 #   - Save the file. The page reloads by itself while "hugo server" is running.
 # =====================================================================
 
-# The real web address. Set this before launch.
-baseURL = "https://www.example.com/"
+# The web address of the site. Today it is the GitHub Pages address. When the
+# company has its own domain (for example https://www.your-domain.af/), put it
+# here, with the slash at the end.
+baseURL = "https://zahidullah200.github.io/yotl-website-hugo/"
 locale = "en"
 title = "YOTL"
 disableKinds = ["taxonomy", "term", "RSS"]
@@ -34,9 +36,9 @@ disableHugoGeneratorInject = true
   # Company name, as shown in the browser tab and the footer.
   name = "YOTL"
   # Full legal name.
-  legal_name = "Yasir Omar Shirzad Telecom and Logistics Services Company"
+  legal_name = "Yasir Omar Shirzad Telecommunication and Logistic Services Company"
   # Description search engines show when a page has none of its own.
-  short_description = "Afghanistan-based telecom infrastructure and logistics company."
+  short_description = "Afghan-registered telecom infrastructure and logistics company."
   # Small labels used on every page.
   skip_link = "Skip to main content"
   menu_button = "Menu"
@@ -48,18 +50,21 @@ disableHugoGeneratorInject = true
   width = 150
   height = 75
 
-# Floating "Request a quote" button (bottom right, after scrolling down).
+# Floating "Send an inquiry" button (bottom right, after scrolling down).
+# It opens the "Send an inquiry" box on the Contact page.
 # It is hidden on the Contact page. To switch it off, set show = false.
 [params.quote_button]
   show = true
-  label = "Request a quote"
-  link = "/contact/#quote"
+  label = "Send an inquiry"
+  link = "/contact/#inquiry"
 
 # Footer text at the bottom of every page.
 [params.footer]
-  legal_line = "Yasir Omar Shirzad Telecom and Logistics Services Company. Registered in Afghanistan."
+  legal_line = "Yasir Omar Shirzad Telecommunication and Logistic Services Company. Registered in Afghanistan."
+  # Registration line. Do not add the tax number (TIN): it is not published.
+  registration_line = "Corporate licence no. 115850. Registration no. 193046. Central Business Registry and Intellectual Property Directorate General."
   copyright = "YOTL. All rights reserved."
-  scope_note = "All work is carried out only within the scope authorized by ATRA and each operator's contract."
+  scope_note = "Regulated work is carried out only under a valid issued authorization and operator-specific written approvals."
   # Headings of the two footer link columns (the links are [[menu.footer_company]]
   # and [[menu.footer_services]] below).
   company_heading = "Company"
@@ -98,11 +103,6 @@ disableHugoGeneratorInject = true
   weight = 2
   parent = "about"
 
-[[menu.main]]
-  name = "Projects"
-  pageRef = "/projects"
-  weight = 3
-  parent = "about"
 
 [[menu.main]]
   name = "Careers"
@@ -162,10 +162,6 @@ disableHugoGeneratorInject = true
   pageRef = "/about/leadership"
   weight = 20
 
-[[menu.footer_company]]
-  name = "Projects"
-  pageRef = "/projects"
-  weight = 25
 
 [[menu.footer_company]]
   name = "Careers"

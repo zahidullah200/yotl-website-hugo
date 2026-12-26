@@ -15,10 +15,25 @@
 
 # Page title and intro.
 title: Safety and quality
+description: How YOTL manages health, safety, security, environment and quality on every site.
 lead: No schedule or commercial target overrides safe work practices. Quality is built to approved design and documented through inspection, testing and acceptance.
 
 # Heading above the control cards.
-controls_heading: Quality, HSE, security and environmental controls
+quality:
+  heading: Quality checkpoints
+  items:
+    - icon: box
+      name: Materials
+      text: Approved specifications, certificates, traceability and inspection on receipt.
+    - icon: clipboard
+      name: Hold points
+      text: Foundation, structural assembly, grounding, power and safety are inspected and released before work continues.
+    - icon: check
+      name: Final dossier
+      text: Test records, as-built drawings, asset details, snag closure and acceptance sign-off.
+  standards_line: Applicable law, issued authorization and operator-approved designs govern each project; code editions and acceptance criteria are confirmed in each terms of reference.
+
+controls_heading: HSE and security controls
 
 # Regulatory framework (business plan section 5).
 regulatory_heading: Regulatory framework
@@ -65,6 +80,6 @@ documents:
 # Bottom section.
 verification:
   heading: Verification principle
-  text: 'We submit only current and verifiable corporate, ATRA, tax, financial, staffing and technical documents. We do not make unsupported experience claims: references are added as projects are completed.'
+  text: 'We submit only current and verifiable corporate, regulatory, tax, financial, staffing and technical documents. We do not make unsupported experience claims: references are added as projects are completed.'
 
 ---

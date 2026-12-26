@@ -12,15 +12,27 @@
       <article class="service" id="{{ .id }}">
         {{ partial "service-art.html" .picture }}
         <div>
+          <p class="service-tag"><span class="service-num">{{ .number }}</span> {{ .tag }}</p>
           <h2>{{ .name }}</h2>
           <p>{{ .summary }}</p>
-          <p class="control"><strong>{{ $p.control_label }}</strong> {{ .control }}</p>
         </div>
       </article>
       {{ end }}
     </div>
   </div>
 </section>
+{{ with $p.models }}
+<section class="section section-alt" aria-labelledby="models-h">
+  <div class="container">
+    <h2 id="models-h">{{ .heading }}</h2>
+    <p class="section-lead">{{ .lead }}</p>
+    <ol class="model-grid">
+      {{ range $i, $m := .items }}<li class="card card-accent"><span class="num" aria-hidden="true">{{ add $i 1 }}</span><h3>{{ $m.name }}</h3><p>{{ $m.text }}</p></li>
+      {{ end }}
+    </ol>
+  </div>
+</section>
+{{ end }}
 <section class="section cta">
   <div class="container cta-inner">
     <div><h2>{{ $p.cta.heading }}</h2><p>{{ $p.cta.text }}</p></div>

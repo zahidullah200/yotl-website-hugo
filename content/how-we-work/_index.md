@@ -15,24 +15,44 @@
 
 # Page title and intro.
 title: How we work
+description: How YOTL delivers a site, through six documented gates and a 14-step workflow, with controlled engineering and procurement.
 lead: A documented, gate-based workflow from the operator's requirement to an accepted, maintained site.
 
 # Workflow section heading and intro.
-workflow_heading: Site development and tower delivery
+# The six delivery gates. "gate" is what must be true before the next stage starts.
+# "includes" (optional) lists the main documents of that stage.
+gates:
+  heading: Six delivery gates
+  lead: Every site moves through six stages. Each stage ends at a gate that must be passed before the next one starts.
+  gate_label: "Gate:"
+  items:
+    - name: Qualify and receive requirement
+      gate: Approved opportunity
+    - name: Survey and select candidate
+      gate: Operator-selected location
+    - name: Engineer and obtain approvals
+      includes: TSSR, drawings, structural basis, BOQ, method statement, inspection and test plan (ITP) and HSE plan.
+      gate: Release to build
+    - name: Procure and mobilize
+      gate: Mobilization release
+    - name: Construct and inspect
+      gate: Verified works
+    - name: Test, accept and operate
+      includes: As-built drawings, the acceptance dossier, and operations and maintenance if contracted.
+      gate: Accepted site / SLA
+  control: No irreversible site or construction commitment is made without the applicable written operator approval, land/access basis and required permits.
+
+workflow_heading: The 14-step site workflow
 workflow_lead: The operator's current terms of reference, approved drawings, bill of quantities and written clarifications are the controlling technical basis for every site.
 
-# Engineering approach (business plan section 9).
-engineering_heading: Engineering approach
+engineering_heading: Engineering standards
 engineering:
-  - Structural design and tower loading account for approved antenna, microwave, cable and future co-location loads.
-  - Foundations follow approved design assumptions and site and soil conditions. Concrete, reinforcement and curing are inspected and recorded.
-  - Tower erection includes controlled lifting, bolt and torque checks, verticality and structural inspection.
-  - Grounding and lightning protection are tested and recorded before acceptance.
-  - Power design matches the operator load and required autonomy and redundancy. Responsibilities for grid, solar, battery and generator are set out clearly in the contract.
-  - Site compounds provide safe equipment access, drainage, security and maintainability.
-  - Any active-equipment, fiber or transmission work stays within the company's authorization and the operator's scope.
+  - Structural design for antenna, microwave and future co-location loads, with wind and seismic loads as applicable and the site soil conditions.
+  - Foundation reinforcement and concrete inspection and curing, lift plans, bolt checks and verticality checks.
+  - Earthing and bonding with continuity and resistance testing.
+  - Grid, solar and backup power interfaces.
+engineering_note: Applicable law, issued authorization and operator-approved designs govern each project; code editions and acceptance criteria are confirmed in each terms of reference.
 
-# Procurement (business plan section 11).
 procurement_heading: Procurement, logistics and subcontractors
 procurement_text: Procurement is based on integrity, accountability, transparent competition where practical, specification compliance, segregation of duties and a complete audit trail. Operator-approved brands, specifications and project bills of quantities control technical purchasing.
 procurement:

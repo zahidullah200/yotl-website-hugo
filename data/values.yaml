@@ -1,4 +1,4 @@
-# VALUES (business plan 3.3).
+# VALUES (business plan, December 2026).
 # Used on: the About page and the dark values section on the home page.
 #
 # HOW TO EDIT (read this first)
@@ -24,6 +24,6 @@ values:
   - name: Accountability
     text: Clear authorities, approvals, records, KPIs and audit trails.
   - name: Partnership
-    text: Work constructively with ATRA, MCIT, operators, landowners, authorities, suppliers and communities.
+    text: Work constructively with regulators, operators, landowners, authorities, suppliers and communities.
   - name: Future readiness
     text: Design passive infrastructure for reasonable expansion and co-location where technically feasible.

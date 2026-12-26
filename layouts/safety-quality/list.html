@@ -10,6 +10,17 @@
     </ul>
   </div>
 </section>
+{{ with $p.quality }}
+<section class="section" aria-labelledby="quality-h">
+  <div class="container">
+    <h2 id="quality-h">{{ .heading }}</h2>
+    <ul class="card-grid card-grid-tight icon-cards quality-grid">
+      {{ range .items }}<li class="card card-accent"><span class="card-icon" aria-hidden="true"><svg><use href="#i-{{ .icon | default "check" }}"/></svg></span><h3>{{ .name }}</h3><p>{{ .text }}</p></li>{{ end }}
+    </ul>
+    <div class="notice"><p>{{ .standards_line }}</p></div>
+  </div>
+</section>
+{{ end }}
 <section class="section section-alt bg-stripes">
   <div class="container split">
     <div>

@@ -6,3 +6,8 @@
 .DS_Store
 node_modules/
 Thumbs.db
+
+# Company documents are never published from this folder
+*.docx
+*.pdf
+~$*

@@ -1,26 +1,16 @@
 {{ define "main" }}
-{{- /* Careers page. Text: content/careers/_index.md. */ -}}
+{{- /* Careers page. Text: content/careers/_index.md; email: data/contact.yaml. */ -}}
 {{ partial "page-hero.html" (dict "page" . "art" "careers") }}
 {{- $p := .Params -}}
+{{- $email := hugo.Data.contact.email -}}
 <section class="section">
   <div class="container split">
     <div>
-      <h2>{{ $p.roles_heading }}</h2>
-      {{ with $p.roles }}
-      <ul class="role-list">
-        {{ range . }}
-        <li class="card role-card">
-          <h3>{{ .title }} {{ partial "ph.html" (dict "on" .dummy) }}</h3>
-          <p class="role-meta"><span>{{ .team }}</span><span>{{ .location }}</span></p>
-          <p>{{ .text }}</p>
-        </li>
-        {{ end }}
-      </ul>
-      {{ else }}<p>{{ $p.no_roles }}</p>{{ end }}
       {{ with $p.apply }}
       <div class="contact-card apply-card">
-        <h2>{{ .heading }} {{ partial "ph.html" (dict "on" .dummy) }}</h2>
-        <p>{{ .text }} <a href="mailto:{{ .email }}">{{ .email }}</a></p>
+        <h2>{{ .heading }}</h2>
+        <p>{{ .text }} <a href="mailto:{{ $email }}">{{ $email }}</a></p>
+        <p><a class="btn btn-primary" href="mailto:{{ $email }}">{{ .button }}</a></p>
       </div>
       {{ end }}
     </div>

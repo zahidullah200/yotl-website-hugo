@@ -1,4 +1,4 @@
-{{/* Small illustrated header graphic per service. Called with the picture name (tower, pin, civil, power, bolt, share, antenna, wrench). */}}
+{{/* Small illustrated header graphic per service. Called with the picture name (tower, pin, civil, power, bolt, share, antenna, wrench, logistics). */}}
 <svg class="service-art" viewBox="0 0 160 110" aria-hidden="true" focusable="false">
   <rect width="160" height="110" rx="10" class="sa-bg"/>
   <path d="M0 92h160v8a10 10 0 0 1-10 10H10A10 10 0 0 1 0 100z" class="sa-ground"/>
@@ -58,5 +58,14 @@
   <path d="M76 66h58" class="sa-acc"/>
   <svg x="90" y="48" width="18" height="18" class="sa-use"><use href="#i-wrench"/></svg>
   <g class="sa-acc"><path d="M140 26a10 10 0 0 1 0 14M146 20a18 18 0 0 1 0 26"/></g>
+{{ else if eq . "logistics" }}
+  <g class="sa-acc"><path d="M6 62h12M10 70h10"/></g>
+  <rect x="22" y="74" width="92" height="8" rx="2" class="sa-van"/>
+  <g class="sa-line"><path d="M28 72V52h46v20M28 52l11.5 20L51 52l11.5 20L74 52M28 62h46"/></g>
+  <g class="sa-panel-lg"><rect x="80" y="56" width="26" height="16" rx="2"/></g>
+  <path d="M80 64h26M93 56v16" class="sa-line-s"/>
+  <path d="M114 86V58h18l12 14v14z" class="sa-van"/>
+  <path d="M119 62h11l8 10h-19z" class="sa-glass"/>
+  <circle cx="42" cy="88" r="8" class="sa-wheel"/><circle cx="96" cy="88" r="8" class="sa-wheel"/><circle cx="132" cy="88" r="8" class="sa-wheel"/>
 {{ end }}
 </svg>

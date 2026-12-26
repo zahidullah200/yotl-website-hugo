@@ -1,14 +1,13 @@
 {{ define "main" }}
 {{- /* Home page. Text: content/_index.md and data/brand.yaml. */ -}}
 {{- $b := hugo.Data.brand -}}
-{{- $show := ne hugo.Environment "production" -}}
 <section class="hero">
   <div class="container hero-grid">
     <div class="hero-copy">
-      <p class="eyebrow">{{ index $b.signature.lines 0 }} {{ partial "ph.html" (dict "on" $b.signature.dummy) }}</p>
-      <h1>{{ $b.tagline.text }}</h1>{{ if and $b.tagline.dummy $show }}<p>{{ partial "ph.html" (dict "on" $b.tagline.dummy "label" "Placeholder tagline") }}</p>{{ end }}
+      <p class="eyebrow">{{ index $b.signature.lines 0 }}</p>
+      <h1>{{ $b.tagline.text }}</h1>
       <p class="sig-words">{{ index $b.signature.lines 2 }}</p>
-      <p class="hero-support">{{ $b.supporting_line.text }} {{ partial "ph.html" (dict "on" $b.supporting_line.dummy) }}</p>
+      <p class="hero-support">{{ $b.supporting_line.text }}</p>
       <p class="hero-intro">{{ .Params.intro.text }}</p>
       <div class="actions">
         {{ range .Params.hero.buttons }}<a class="btn btn-{{ .style | default "primary" }}" href="{{ partial "link.html" .link }}">{{ .label }}</a>
@@ -27,20 +26,6 @@
     </div>
   </div>
 </section>
-
-{{ if $show }}
-<section class="section review-box" aria-labelledby="variants-h">
-  <div class="container">
-    <h2 id="variants-h">{{ .Params.variants_heading }}</h2>
-    {{ range .Params.intro_variants }}
-    <figure class="variant">
-      <blockquote>{{ .text }}</blockquote>
-      <figcaption>{{ partial "ph.html" (dict "on" .dummy) }} {{ if .needs_approval }}<span class="ph-badge ph-approval">Needs approval</span>{{ end }} {{ .note }}</figcaption>
-    </figure>
-    {{ end }}
-  </div>
-</section>
-{{ end }}
 
 <section class="section" aria-labelledby="lifecycle-h">
   <div class="container">

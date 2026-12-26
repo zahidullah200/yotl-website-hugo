@@ -5,7 +5,7 @@ know programming. You only ever change **plain text files** in three places:
 
 - `hugo.toml`: company name, logo, top menu, footer
 - the `content` folder: the text of each page
-- the `data` folder: lists (services, team, map dots and so on)
+- the `data` folder: lists (services, team, contact details and so on)
 
 It works the same way as the Headstream website: it is built with **Hugo**.
 
@@ -36,8 +36,9 @@ Leave PowerShell open while you work. Every time you **save** a file, the page
 in the browser reloads by itself and shows your change.
 To stop the site, click in PowerShell and press **Ctrl + C**.
 
-While `hugo server` runs, placeholder items show a yellow **Placeholder**
-badge and a yellow bar at the top says "Local build". That is normal.
+While `hugo server` runs, a yellow bar at the top says "Local build". That is
+normal. If an item is ever marked as a placeholder, it shows a yellow
+**Placeholder** badge (see section 9).
 
 ---
 
@@ -47,11 +48,12 @@ badge and a yellow bar at the top says "Local build". That is normal.
 | --- | --- |
 | Company name, logo, top menu, footer text and links | `hugo.toml` |
 | Home page text (buttons, intro, sections) | `content/_index.md` |
-| Home page headline, signature lines, supporting line | `data/brand.yaml` |
+| Home page headline, slogan, supporting line, Pashto and Dari names | `data/brand.yaml` |
 | About page | `content/about/_index.md` |
 | Values (About page and Home) | `data/values.yaml` |
 | Leadership page text | `content/about/leadership.md` |
-| Leadership team cards | `data/leadership.yaml` |
+| Leadership: the two executives | `data/leadership.yaml` |
+| Leadership: the six department cards, and the short list on the About page | `data/organization.yaml` |
 | Services page text | `content/services/_index.md` |
 | The services themselves (Services page and Home) | `data/services.yaml` |
 | How we work page text | `content/how-we-work/_index.md` |
@@ -61,16 +63,15 @@ badge and a yellow bar at the top says "Local build". That is normal.
 | Safety and quality page text | `content/safety-quality/_index.md` |
 | Safety and quality control cards | `data/hse.yaml` |
 | Coverage page text (caption, help, list view) | `content/coverage/_index.md` |
-| Orange map dots and the map legend | `data/map.yaml` |
-| Contact page text, the "Request a quote" form, "What happens next" | `content/contact/_index.md` |
-| Email, phone, WhatsApp number, office address and hours (Contact page and footer) | `data/contact.yaml` |
-| Social media and WhatsApp buttons | `data/social.yaml` |
+| Map legend, Kabul lines and any future project dots | `data/map.yaml` |
+| Contact page text, the "Send an inquiry" box and its email template, "What happens next" | `content/contact/_index.md` |
+| Email address, phone numbers and location (Contact page, Careers page and footer) | `data/contact.yaml` |
 | FAQ page (questions and answers) | `content/faq/_index.md` |
-| Projects page (case study cards) | `content/projects/_index.md` |
-| Careers page (open roles, how to apply) | `content/careers/_index.md` |
-| Licences, registration and company documents (About page) | `content/about/_index.md` |
+| Careers page (how to apply, teams) | `content/careers/_index.md` |
+| Licences and registration, qualification documents, six-month plan (About page) | `content/about/_index.md` |
 | "Why YOTL" cards and the "Working across Afghanistan" band (Home) | `content/_index.md` |
-| Floating "Request a quote" button | `hugo.toml` (`[params.quote_button]`) |
+| Floating "Send an inquiry" button | `hugo.toml` (`[params.quote_button]`) |
+| Registration line in the footer | `hugo.toml` (`[params.footer]`, `registration_line`) |
 | "Page not found" page | `content/not-found.md` |
 | Colours | `assets/css/main.css` (the THEME block at the very top) |
 
@@ -138,25 +139,29 @@ website looks for those exact words.
 
 ---
 
-## 5. Add or remove a person on the Leadership page
+## 5. The Leadership page
 
-Open `data/leadership.yaml`. Each person is one item under `members:`:
+**The executives** are in `data/leadership.yaml`. Each person is one item
+under `members:`:
 
 ```yaml
-  - dummy: true
-    role: CEO / General Manager
-    name: Name Surname
-    responsibility: Overall leadership, strategy, contracts, licensing, finance and HR.
-    bio: Biography to be added.
+  - name: Mohammad Asif Arifzai
+    initials: MA
+    role: Director / President
+    text: "Previously held leadership positions in ..."
 ```
 
-- **Add a person:** copy the five lines of one item, paste them at the end of
+- `initials` are the letters in the round badge. No photos are used.
+- **Add a person:** copy the four lines of one item, paste them at the end of
   the list, and change the text. Keep the same spaces at the start of lines.
-- **Remove a person:** delete all five lines of that item.
-- When the person's details are approved, change `dummy: true` to `dummy: false`.
+- **Remove a person:** delete all four lines of that item.
 
-Do not add contact details, qualifications or years of experience until
-they are approved.
+**The departments** are in `data/organization.yaml`. Each department has a
+`name`, a `lead` (the lead role) and five `tasks`. The same file holds the
+reporting line and the two notes under the cards. These are departments, not
+people: do not add staff names there.
+
+Do not add contact details or qualifications that are not approved.
 
 ---
 
@@ -205,39 +210,29 @@ with `type:`). It then shows a Placeholder badge and blocks the live build.
 
 ---
 
-### 6b. The "Request a quote" form
+### 6b. The "Send an inquiry" box on the Contact page
 
-The form on the Contact page is **not connected yet**. When someone presses
-"Send request" it only shows a short note saying so, and nothing is sent.
+There is no form to connect. The **Write an email** button opens the
+visitor's own email program with the subject "Inquiry for YOTL" and short
+lines to fill in (company, contact name, service needed, site location,
+details). The phone numbers below it can be tapped to call on a phone.
 
-To connect it (no programming needed), open `content/contact/_index.md` and
-find `form:`. Then choose one:
+- To change the subject or the lines, open `content/contact/_index.md` and
+  edit `subject:` and the `body_lines:` list under `inquiry:`.
+- To change the email address or the phone numbers, edit `data/contact.yaml`.
+  They change everywhere at once: Contact page, Careers page and footer.
 
-- **Formspree** (works with any web host): make a free account at formspree.io,
-  create a form, copy its address (it looks like `https://formspree.io/f/abcdwxyz`)
-  and paste it after `action:`, like this:
+### 6c. Careers, FAQ and the menu
 
-  ```yaml
-    action: "https://formspree.io/f/abcdwxyz"
-  ```
-
-- **Netlify Forms** (only if the site is hosted on Netlify): write `netlify`
-  after `action:`.
-
-Then change `dummy: true` to `dummy: false` under `form:` and send yourself
-one test message. The "Service needed" list fills itself from `data/services.yaml`.
-
-### 6c. Projects, Careers and FAQ
-
-- **Add a project:** in `content/projects/_index.md`, copy a whole card (from
-  the dash to `text:`), edit it and set `dummy: false`. Publish only projects the
-  operator has approved for publication.
-- **Add a job:** in `content/careers/_index.md`, edit the role under `roles:`.
-  For "no open roles", write `roles: []`.
+- **Careers:** the page text is in `content/careers/_index.md`. CVs go to the
+  email address in `data/contact.yaml`.
 - **Add a question:** in `content/faq/_index.md`, copy a `question` and its
   `answer` line, paste them below and edit.
-- **Menu:** these pages sit in the **Company** drop-down. Its links are the
-  blocks in `hugo.toml` with `parent = "about"`.
+- **Menu:** About, Leadership, Careers and FAQ sit in the **Company**
+  drop-down. Its links are the blocks in `hugo.toml` with `parent = "about"`.
+- **Projects:** there is no Projects page, because there are no verified
+  projects yet. Ask for one to be added when a completed project has been
+  approved for publication by the operator.
 
 ---
 
@@ -295,7 +290,8 @@ this motion.
 
 ## 9. Placeholders: approve an item
 
-Some text is temporary. It is marked in the file with:
+Today there are **no placeholders**: every item on the site is approved
+text. If you add temporary text later, mark it in the file with:
 
 ```yaml
 dummy: true
@@ -320,10 +316,8 @@ If Windows says running scripts is disabled, use this instead:
 powershell -ExecutionPolicy Bypass -File .\check.ps1 -List
 ```
 
-The alternative homepage wording that uses the word "international" is
-marked `needs_approval: true`. It is only ever shown in the yellow review box
-in the preview. It never appears on the live site. The live text must not use
-the word "international" unless the owner confirms it is accurate.
+The live text must not use the word "international" unless the owner
+confirms it is accurate. The final build stops if it finds it.
 
 ---
 
@@ -345,17 +339,17 @@ This lists any placeholders that are left, then builds the final website.
 
 You can also run the build directly with `hugo` (same check, same result).
 
-**Before the first launch**, open `hugo.toml` and set `baseURL` to the real
-web address, for example `baseURL = "https://www.yotl.af/"`.
+**The web address** is `baseURL` in `hugo.toml`. Today it is the GitHub Pages
+address. If the company gets its own domain, change it, for example
+`baseURL = "https://www.your-domain.af/"` (keep the slash at the end).
 
 **Publishing with GitHub Pages** (like Headstream). There are two workflows in
 `.github/workflows/`:
 
 - `hugo.yml` ("Deploy PREVIEW site to Pages") runs every time you push to the
   `main` branch. It publishes the **preview** for the customer to review, at
-  https://zahidullah200.github.io/yotl-website-hugo/ : placeholders show yellow
-  badges, a "Preview build" banner sits at the top, and search engines are told
-  not to list it. Wait 1 to 2 minutes after pushing, then reload the page.
+  https://zahidullah200.github.io/yotl-website-hugo/ : a "Preview build" banner
+  sits at the top, and search engines are told not to list it. Wait 1 to 2 minutes after pushing, then reload the page.
 - `deploy-production.yml` ("Deploy FINAL site (production)") is for launch
   day only. It never runs by itself: on GitHub open **Actions**, choose it, and
   press **Run workflow**. If any placeholder remains, the build fails and
@@ -363,8 +357,7 @@ web address, for example `baseURL = "https://www.yotl.af/"`.
   final site: in `hugo.yml` delete the two lines `push:` and
   `branches: ["main"]`.
 
-**A preview copy** for others to review, with badges and the review box shown
-and hidden from search engines:
+**A preview copy** for others to review, hidden from search engines:
 
 ```
 hugo --environment preview --destination preview-build

@@ -1,5 +1,6 @@
 {{ define "main" }}
-{{- /* About page. Text: content/about/_index.md and data/values.yaml. */ -}}
+{{- /* About page. Text: content/about/_index.md; values: data/values.yaml;
+       departments: data/organization.yaml; Pashto and Dari names: data/brand.yaml. */ -}}
 {{ partial "page-hero.html" (dict "page" . "art" "about") }}
 {{- $p := .Params -}}
 <section class="section">
@@ -15,6 +16,9 @@
       <dl>
         {{ range $p.facts.items }}<dt>{{ .label }}</dt><dd>{{ .value }}</dd>
         {{ end }}
+        {{ with hugo.Data.brand.local_names }}<dt>{{ $p.facts.local_names_label }}</dt>
+        {{ range . }}<dd class="local-name" lang="{{ .lang }}" dir="rtl">{{ .text }}</dd>
+        {{ end }}{{ end }}
       </dl>
     </aside>
   </div>
@@ -27,17 +31,16 @@
       <h2 id="licences-h">{{ .heading }}</h2>
       <p>{{ .intro }}</p>
       <dl class="licence-list">
-        {{ range .items }}<div><dt>{{ .label }}</dt><dd>{{ .value }} {{ partial "ph.html" (dict "on" .dummy) }}</dd></div>
+        {{ range .items }}<div><dt>{{ .label }}</dt><dd>{{ .value }}</dd></div>
         {{ end }}
       </dl>
     </div>
     {{ with $p.documents }}
     <div>
-      <h2>{{ .heading }} {{ partial "ph.html" (dict "on" .dummy) }}</h2>
+      <h2>{{ .heading }}</h2>
+      <p>{{ .intro }}</p>
       <ul class="doc-list">
-        {{ $pending := .pending }}
-        {{ range .items }}<li><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M6 2h8l5 5v15H6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 2v5h5M9 13h7M9 17h7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
-          {{ if .file }}<a href="{{ partial "link.html" .file }}">{{ .name }}</a>{{ else }}<span>{{ .name }}</span><span class="muted">{{ $pending }}</span>{{ end }}</li>
+        {{ range .items }}<li><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M6 2h8l5 5v15H6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 2v5h5M9 13h7M9 17h7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>{{ . }}</span></li>
         {{ end }}
       </ul>
     </div>
@@ -78,11 +81,27 @@
     </div>
     <div>
       <h2>{{ $p.organization_heading }}</h2>
+      <p>{{ $p.organization_intro }}</p>
+      {{- $o := hugo.Data.organization }}
       <dl class="org-list">
-        {{ range $p.organization }}<dt>{{ .name }}</dt><dd>{{ .text }}</dd>{{ end }}
+        {{ range $o.departments }}<dt>{{ .name }}</dt><dd>{{ $o.lead_label }} {{ .lead }}</dd>{{ end }}
       </dl>
       <p><a class="text-link" href="{{ partial "link.html" $p.leadership_link.url }}">{{ $p.leadership_link.label }}</a></p>
     </div>
   </div>
 </section>
+
+{{ with $p.mobilization }}
+<section class="section" aria-labelledby="mob-h">
+  <div class="container">
+    <h2 id="mob-h">{{ .heading }}</h2>
+    <p>{{ .lead }}</p>
+    <ol class="mob-plan">
+      {{ range .steps }}<li><span class="mob-month">{{ .month }}</span><span class="mob-name">{{ .name }}</span></li>
+      {{ end }}
+    </ol>
+    <p class="mob-note">{{ .note }}</p>
+  </div>
+</section>
+{{ end }}
 {{ end }}

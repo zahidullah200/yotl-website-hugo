@@ -1,6 +1,7 @@
 ---
 # LEADERSHIP page text (address: /about/leadership/).
-# The team members are in data/leadership.yaml.
+# The two executives are in data/leadership.yaml.
+# The department cards are in data/organization.yaml.
 #
 # HOW TO EDIT (read this first)
 #   - Only change the text AFTER the colon. Never change the word before it.
@@ -13,17 +14,11 @@
 #   - Lines starting with # are notes for you. The website ignores them.
 #   - Save the file. The page reloads by itself while "hugo server" is running.
 
-# Page title, intro under the title, and the link back to About.
 title: Leadership
-lead: The people accountable for YOTL's strategy, engineering, delivery, safety and quality.
+description: YOTL's executive leadership and organization structure.
+lead: The executives accountable for YOTL's strategy, delivery and performance, and the six departments that support them.
 breadcrumb:
   - label: About
     url: /about/
-
-# Short text above the cards.
-intro: The roles below reflect YOTL's planned management structure. Names and biographies will be added once approved.
-
-# Text read aloud by screen readers for the grey photo silhouette.
-photo_label: Photo to be added
-
+team_heading: Executive leadership
 ---

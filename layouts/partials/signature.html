@@ -1,7 +1,7 @@
-{{- /* Signature block (item C). Text from data/brand.yaml. Called with a CSS class. */ -}}
+{{- /* Signature block. Text from data/brand.yaml. Called with a CSS class. */ -}}
 {{- $s := hugo.Data.brand.signature -}}
 <div class="signature {{ . }}">
-  <p class="sig-name">{{ index $s.lines 0 }} {{ partial "ph.html" (dict "on" $s.dummy) }}</p>
+  <p class="sig-name">{{ index $s.lines 0 }}</p>
   <p class="sig-tagline">{{ index $s.lines 1 }}</p>
   <p class="sig-words">{{ index $s.lines 2 }}</p>
 </div>
