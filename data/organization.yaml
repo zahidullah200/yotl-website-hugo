@@ -1,6 +1,7 @@
 # ORGANIZATION STRUCTURE (organization chart, December 2026).
 # Used on: the Leadership page (department cards) and the About page (short list).
 # These are departments and lead roles, not a list of current staff.
+# "icon" is the small drawing on each department card.
 #
 # HOW TO EDIT (read this first)
 #   - Only change the text AFTER the colon. Never change the word before it.
@@ -21,6 +22,7 @@ lead_label: "Lead:"
 
 departments:
   - name: Commercial and Site Development
+    icon: pin
     lead: Commercial Lead
     tasks:
       - Operator accounts and vendor qualification
@@ -29,6 +31,7 @@ departments:
       - Land rights, leases and permits
       - Business development and co-location
   - name: Engineering and Project Delivery
+    icon: civil
     lead: Technical Lead
     tasks:
       - Technical design, BOQ and engineering review
@@ -37,6 +40,7 @@ departments:
       - Electrical, mechanical, power and earthing
       - Construction, testing and handover
   - name: Asset Operations and Maintenance
+    icon: wrench
     lead: O&M Coordinator / Manager
     tasks:
       - NOC monitoring and incident coordination
@@ -45,6 +49,7 @@ departments:
       - Power, fuel and site availability
       - Asset records, uptime and SLA performance
   - name: Procurement and Supply Chain
+    icon: logistics
     lead: Supply Officer
     tasks:
       - Sourcing, quotations and procurement plan
@@ -53,6 +58,7 @@ departments:
       - Warehouse, spares and inventory
       - Fleet, transport and site mobilization
   - name: Finance and Corporate Services
+    icon: clipboard
     lead: Finance Lead
     tasks:
       - Accounting, tax and financial reporting
@@ -61,6 +67,7 @@ departments:
       - HR, payroll and administration
       - IT, records and document control
   - name: Assurance and Regulatory Affairs
+    icon: shield
     lead: HSE / QA Lead
     tasks:
       - Health, safety, security and environment

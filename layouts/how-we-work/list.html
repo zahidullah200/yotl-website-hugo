@@ -1,40 +1,54 @@
 {{ define "main" }}
-{{- /* How we work. Text: content/how-we-work/_index.md; steps and phases: data/workflow.yaml. */ -}}
+{{- /* How we work. Text: content/how-we-work/_index.md; steps and phases: data/workflow.yaml;
+       quality checkpoint cards: content/safety-quality/_index.md (quality). */ -}}
 {{ partial "page-hero.html" (dict "page" . "art" "how-we-work") }}
 {{- $p := .Params -}}
 {{- $w := hugo.Data.workflow -}}
 {{- $phaseClass := dict "blue" "plan" "navy" "secure" "orange" "build" "green" "handover" -}}
+
 {{ with $p.gates }}
 <section class="section" aria-labelledby="gates-h">
   <div class="container">
     <h2 id="gates-h">{{ .heading }}</h2>
     <p class="section-lead">{{ .lead }}</p>
     {{- $gl := .gate_label }}
-    <ol class="gate-grid">
+    <ol class="gate-stepper">
       {{ range $i, $g := .items }}
-      <li class="card gate-card">
-        <span class="num" aria-hidden="true">{{ add $i 1 }}</span>
-        <h3>{{ $g.name }}</h3>
-        {{ with $g.includes }}<p>{{ . }}</p>{{ end }}
-        <p class="gate-label"><strong>{{ $gl }}</strong> {{ $g.gate }}</p>
+      <li class="gate-step">
+        <span class="gate-node" aria-hidden="true">
+          <svg class="icon"><use href="#i-{{ $g.icon | default "check" }}"/></svg>
+          <span class="gate-no">{{ add $i 1 }}</span>
+        </span>
+        <div class="gate-body">
+          <h3>{{ $g.name }}</h3>
+          {{ with $g.includes }}<p class="gate-includes">{{ . }}</p>{{ end }}
+          <p class="gate-pill"><span>{{ $gl }}</span> {{ $g.gate }}</p>
+        </div>
       </li>
       {{ end }}
     </ol>
-    <div class="notice"><p>{{ .control }}</p></div>
+    <div class="callout">
+      <svg class="callout-icon" aria-hidden="true"><use href="#i-shield"/></svg>
+      <p>{{ .control }}</p>
+    </div>
   </div>
 </section>
 {{ end }}
-<section class="section section-alt">
+
+<section class="section section-alt" aria-labelledby="workflow-h">
   <div class="container">
-    <h2>{{ $p.workflow_heading }}</h2>
+    <h2 id="workflow-h">{{ $p.workflow_heading }}</h2>
     <p class="section-lead">{{ $p.workflow_lead }}</p>
-    <div class="timeline">
+    <div class="phase-grid">
       {{ range $w.phases }}{{ $key := index $phaseClass .color | default "plan" }}{{ $first := .first_step }}{{ $last := .last_step }}
-      <section class="tl-phase tl-{{ $key }}" aria-labelledby="phase-{{ $key }}">
-        <h3 class="tl-phase-h" id="phase-{{ $key }}"><span class="tl-phase-dot" aria-hidden="true"></span>{{ .name }} <span class="tl-range">{{ replace (replace $w.range_text "{first}" (string $first)) "{last}" (string $last) }}</span></h3>
-        <ol class="workflow" start="{{ $first }}">
+      <section class="phase-card ph-{{ $key }}" aria-labelledby="phase-{{ $key }}">
+        <header class="phase-head">
+          <h3 id="phase-{{ $key }}">{{ .name }}</h3>
+          <span class="phase-range">{{ replace (replace $w.range_text "{first}" (string $first)) "{last}" (string $last) }}</span>
+        </header>
+        <ol class="phase-steps" start="{{ $first }}">
           {{ range $i, $s := $w.steps }}{{ $n := add $i 1 }}{{ if and (ge $n $first) (le $n $last) }}
-          <li><span class="num" aria-hidden="true">{{ $n }}</span><div><h4 class="h3">{{ $s.name }}</h4><p>{{ $s.text }}</p></div></li>
+          <li><span class="step-no" aria-hidden="true">{{ $n }}</span><div><h4>{{ $s.name }}</h4><p>{{ $s.text }}</p></div></li>
           {{ end }}{{ end }}
         </ol>
       </section>
@@ -42,19 +56,34 @@
     </div>
   </div>
 </section>
-<section class="section">
-  <div class="container split">
-    <div>
-      <h2>{{ $p.engineering_heading }}</h2>
-      <ul class="checklist">
-        {{ range $p.engineering }}<li><svg aria-hidden="true"><use href="#i-check"/></svg>{{ . }}</li>{{ end }}
-      </ul>
-      {{ with $p.engineering_note }}<p class="muted">{{ . }}</p>{{ end }}
-    </div>
-    <div>
-      <h2>{{ $p.procurement_heading }}</h2>
-      <p>{{ $p.procurement_text }}</p>
-      <ul class="checklist">
+
+<section class="section" aria-labelledby="eng-h">
+  <div class="container">
+    <h2 id="eng-h">{{ $p.engineering_heading }}</h2>
+    <ul class="card-grid icon-cards four-grid">
+      {{ range $p.engineering }}<li class="card card-accent"><span class="card-icon" aria-hidden="true"><svg><use href="#i-{{ .icon | default "check" }}"/></svg></span><h3>{{ .name }}</h3><p>{{ .text }}</p></li>
+      {{ end }}
+    </ul>
+    {{ with (site.GetPage "/safety-quality").Params.quality }}
+    <h2 class="sub-h">{{ $p.quality_heading | default .heading }}</h2>
+    <ul class="card-grid icon-cards quality-grid">
+      {{ range .items }}<li class="card card-accent"><span class="card-icon" aria-hidden="true"><svg><use href="#i-{{ .icon | default "check" }}"/></svg></span><h3>{{ .name }}</h3><p>{{ .text }}</p></li>
+      {{ end }}
+    </ul>
+    {{ end }}
+    {{ with $p.engineering_note }}<div class="callout callout-soft"><svg class="callout-icon" aria-hidden="true"><use href="#i-clipboard"/></svg><p>{{ . }}</p></div>{{ end }}
+  </div>
+</section>
+
+<section class="section section-alt" aria-labelledby="proc-h">
+  <div class="container">
+    <div class="panel">
+      <div class="panel-intro">
+        <span class="panel-icon" aria-hidden="true"><svg class="icon"><use href="#i-logistics"/></svg></span>
+        <h2 id="proc-h">{{ $p.procurement_heading }}</h2>
+        <p>{{ $p.procurement_text }}</p>
+      </div>
+      <ul class="checklist checklist-cols">
         {{ range $p.procurement }}<li><svg aria-hidden="true"><use href="#i-check"/></svg>{{ . }}</li>{{ end }}
       </ul>
     </div>

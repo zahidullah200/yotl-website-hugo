@@ -36,9 +36,8 @@ Leave PowerShell open while you work. Every time you **save** a file, the page
 in the browser reloads by itself and shows your change.
 To stop the site, click in PowerShell and press **Ctrl + C**.
 
-While `hugo server` runs, a yellow bar at the top says "Local build". That is
-normal. If an item is ever marked as a placeholder, it shows a yellow
-**Placeholder** badge (see section 9).
+If an item is ever marked as a placeholder, it shows a yellow
+**Placeholder** badge while you work (see section 9).
 
 ---
 
@@ -343,19 +342,13 @@ You can also run the build directly with `hugo` (same check, same result).
 address. If the company gets its own domain, change it, for example
 `baseURL = "https://www.your-domain.af/"` (keep the slash at the end).
 
-**Publishing with GitHub Pages** (like Headstream). There are two workflows in
-`.github/workflows/`:
-
-- `hugo.yml` ("Deploy PREVIEW site to Pages") runs every time you push to the
-  `main` branch. It publishes the **preview** for the customer to review, at
-  https://zahidullah200.github.io/yotl-website-hugo/ : a "Preview build" banner
-  sits at the top, and search engines are told not to list it. Wait 1 to 2 minutes after pushing, then reload the page.
-- `deploy-production.yml` ("Deploy FINAL site (production)") is for launch
-  day only. It never runs by itself: on GitHub open **Actions**, choose it, and
-  press **Run workflow**. If any placeholder remains, the build fails and
-  nothing is published. After the launch, stop the preview from replacing the
-  final site: in `hugo.yml` delete the two lines `push:` and
-  `branches: ["main"]`.
+**Publishing with GitHub Pages** (like Headstream). The workflow
+`.github/workflows/hugo.yml` ("Deploy site to Pages") runs every time you push
+to the `main` branch. It builds the **final** website, with the same
+pre-launch check, and publishes it at
+https://zahidullah200.github.io/yotl-website-hugo/ . If a placeholder is left,
+the build fails and the site online stays as it was. Wait 1 to 2 minutes after
+pushing, then reload the page.
 
 **A preview copy** for others to review, hidden from search engines:
 

@@ -27,7 +27,7 @@
     <h2 id="models-h">{{ .heading }}</h2>
     <p class="section-lead">{{ .lead }}</p>
     <ol class="model-grid">
-      {{ range $i, $m := .items }}<li class="card card-accent"><span class="num" aria-hidden="true">{{ add $i 1 }}</span><h3>{{ $m.name }}</h3><p>{{ $m.text }}</p></li>
+      {{ range $i, $m := .items }}<li class="card card-accent model-card"><span class="model-icon" aria-hidden="true"><svg><use href="#i-{{ $m.icon | default "check" }}"/></svg><span class="model-no">{{ add $i 1 }}</span></span><h3>{{ $m.name }}</h3><p>{{ $m.text }}</p></li>
       {{ end }}
     </ol>
   </div>

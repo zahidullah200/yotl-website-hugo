@@ -28,6 +28,7 @@
     <ul class="dept-grid">
       {{ range .departments }}
       <li class="card dept-card">
+        <span class="dept-icon" aria-hidden="true"><svg><use href="#i-{{ .icon | default "check" }}"/></svg></span>
         <h3>{{ .name }}</h3>
         <p class="dept-lead">{{ $lead }} {{ .lead }}</p>
         <ul class="dept-tasks">

@@ -21,36 +21,55 @@ lead: A documented, gate-based workflow from the operator's requirement to an ac
 # Workflow section heading and intro.
 # The six delivery gates. "gate" is what must be true before the next stage starts.
 # "includes" (optional) lists the main documents of that stage.
+# "icon" is the small drawing: clipboard, pin, civil, logistics, tower, check (and others).
 gates:
   heading: Six delivery gates
   lead: Every site moves through six stages. Each stage ends at a gate that must be passed before the next one starts.
   gate_label: "Gate:"
   items:
     - name: Qualify and receive requirement
+      icon: clipboard
       gate: Approved opportunity
     - name: Survey and select candidate
+      icon: pin
       gate: Operator-selected location
     - name: Engineer and obtain approvals
+      icon: civil
       includes: TSSR, drawings, structural basis, BOQ, method statement, inspection and test plan (ITP) and HSE plan.
       gate: Release to build
     - name: Procure and mobilize
+      icon: logistics
       gate: Mobilization release
     - name: Construct and inspect
+      icon: tower
       gate: Verified works
     - name: Test, accept and operate
+      icon: check
       includes: As-built drawings, the acceptance dossier, and operations and maintenance if contracted.
       gate: Accepted site / SLA
   control: No irreversible site or construction commitment is made without the applicable written operator approval, land/access basis and required permits.
 
 workflow_heading: The 14-step site workflow
+# The heading over the quality checkpoint cards (the cards themselves are on
+# the Safety and quality page file: content/safety-quality/_index.md > quality).
+quality_heading: Quality checkpoints
 workflow_lead: The operator's current terms of reference, approved drawings, bill of quantities and written clarifications are the controlling technical basis for every site.
 
 engineering_heading: Engineering standards
+# Each standard is a card: "name" is the short title, "icon" the drawing.
 engineering:
-  - Structural design for antenna, microwave and future co-location loads, with wind and seismic loads as applicable and the site soil conditions.
-  - Foundation reinforcement and concrete inspection and curing, lift plans, bolt checks and verticality checks.
-  - Earthing and bonding with continuity and resistance testing.
-  - Grid, solar and backup power interfaces.
+  - name: Structural design
+    icon: tower
+    text: Structural design for antenna, microwave and future co-location loads, with wind and seismic loads as applicable and the site soil conditions.
+  - name: Foundations and erection
+    icon: civil
+    text: Foundation reinforcement and concrete inspection and curing, lift plans, bolt checks and verticality checks.
+  - name: Earthing and bonding
+    icon: bolt
+    text: Earthing and bonding with continuity and resistance testing.
+  - name: Power interfaces
+    icon: power
+    text: Grid, solar and backup power interfaces.
 engineering_note: Applicable law, issued authorization and operator-approved designs govern each project; code editions and acceptance criteria are confirmed in each terms of reference.
 
 procurement_heading: Procurement, logistics and subcontractors

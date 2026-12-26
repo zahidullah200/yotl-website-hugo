@@ -24,10 +24,13 @@ models:
   lead: How operators can work with us.
   items:
     - name: Build-to-suit
+      icon: tower
       text: We develop operator-approved new sites and towers, with defined construction milestones and acceptance.
     - name: Infrastructure lease
+      icon: share
       text: Tower and site rental, and permitted co-location, where authorization, structural capacity and the contract allow.
     - name: OPEX and support
+      icon: wrench
       text: Agreed maintenance and field services after handover, or under an independent service contract.
 
 cta:

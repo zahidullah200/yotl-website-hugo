@@ -97,7 +97,7 @@
     <p class="eyebrow">{{ .Params.values_section.eyebrow }}</p>
     <h2 id="values-h">{{ .Params.values_section.heading }}</h2>
     <ul class="values">
-      {{ range hugo.Data.values.values }}<li><h3>{{ .name }}</h3><p>{{ .text }}</p></li>{{ end }}
+      {{ range hugo.Data.values.values }}<li>{{ with .icon }}<span class="value-icon" aria-hidden="true"><svg><use href="#i-{{ . }}"/></svg></span>{{ end }}<h3>{{ .name }}</h3><p>{{ .text }}</p></li>{{ end }}
     </ul>
   </div>
 </section>

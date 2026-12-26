@@ -1,13 +1,11 @@
-# Build and deploy the PREVIEW of the YOTL site to GitHub Pages, for review.
+# Build and publish the YOTL website to GitHub Pages.
 # Runs on every push to main (and by hand from the Actions tab).
 #
-# The preview shows every dummy item with a yellow "Placeholder" badge, a
-# "Preview build" banner at the top, and tells search engines not to index it.
-# It is for showing the customer, NOT the final launch: on launch day, once
-# every placeholder is approved (dummy: false), run the separate workflow
-# "Deploy FINAL site (production)" instead, which refuses to build while any
-# placeholder is left. Then switch this file off (see EDITING.md).
-name: Deploy PREVIEW site to Pages
+# It builds the FINAL (production) site. The pre-launch check runs during the
+# build: if any item is marked dummy: true or needs_approval: true, or live
+# text uses the word "international", the build fails and nothing is
+# published, so the live site never shows placeholder text.
+name: Deploy site to Pages
 
 on:
   push:
@@ -46,12 +44,12 @@ jobs:
         id: pages
         uses: actions/configure-pages@v5
 
-      - name: Build the preview with Hugo
+      - name: Build the site with Hugo (includes the pre-launch check)
         env:
           HUGO_CACHEDIR: ${{ runner.temp }}/hugo_cache
         run: |
           hugo \
-            --environment preview \
+            --environment production \
             --minify \
             --baseURL "${{ steps.pages.outputs.base_url }}/"
 

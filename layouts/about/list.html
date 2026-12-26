@@ -66,7 +66,7 @@
   <div class="container">
     <h2>{{ $p.values_heading }}</h2>
     <ul class="values values-light">
-      {{ range hugo.Data.values.values }}<li><h3>{{ .name }}</h3><p>{{ .text }}</p></li>{{ end }}
+      {{ range hugo.Data.values.values }}<li>{{ with .icon }}<span class="value-icon" aria-hidden="true"><svg><use href="#i-{{ . }}"/></svg></span>{{ end }}<h3>{{ .name }}</h3><p>{{ .text }}</p></li>{{ end }}
     </ul>
   </div>
 </section>

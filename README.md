@@ -36,8 +36,7 @@ Open http://localhost:1313. If a placeholder is ever added again, it shows a yel
 | `assets/css/main.css` | Styles; the THEME block at the top holds the colours |
 | `static/` | Logo, favicon, JavaScript (menu, map, 3D tower) and three.js |
 | `check.ps1` | Pre-launch helper (PowerShell) |
-| `.github/workflows/hugo.yml` | On every push, publishes the **preview** (hidden from search engines) to GitHub Pages for review |
-| `.github/workflows/deploy-production.yml` | Launch day only, run by hand: publishes the final site; never publishes while placeholders remain |
+| `.github/workflows/hugo.yml` | On every push, builds the final site (with the pre-launch check) and publishes it to GitHub Pages; never publishes while placeholders remain |
 
 ## Pre-launch check
 
@@ -77,8 +76,8 @@ Still to decide before the final launch:
 
 1. **Web address** (`hugo.toml > baseURL`): today it is the GitHub Pages
    address. If the company gets its own domain, put it there.
-2. **Final publish:** run "Deploy FINAL site (production)" from the Actions tab
-   on GitHub (see EDITING.md, section 10).
+2. **Publish:** every push to `main` publishes the final site to GitHub Pages
+   (see EDITING.md, section 10).
 
 ## Credits
 

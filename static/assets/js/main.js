@@ -43,7 +43,7 @@
     if (!("IntersectionObserver" in window)) return;
     if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     var items = document.querySelectorAll(
-      "main .section .container > h2, main .section .section-lead, .card, .service, .team-card, .statement, .fact-card, .lifecycle li, .values li, .timeline .workflow li, .tl-phase-h, .checklist"
+      "main .section .container > h2, main .section .section-lead, .card, .service, .team-card, .statement, .fact-card, .lifecycle li, .values li, .timeline .workflow li, .tl-phase-h, .checklist, .gate-step, .phase-card, .mob-plan li, .callout, .exec-card, .panel"
     );
     if (!items.length) return;
     var io = new IntersectionObserver(function (entries) {

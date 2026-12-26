@@ -1,5 +1,6 @@
 # VALUES (business plan, December 2026).
 # Used on: the About page and the dark values section on the home page.
+# "icon" is the small drawing next to each value.
 #
 # HOW TO EDIT (read this first)
 #   - Only change the text AFTER the colon. Never change the word before it.
@@ -14,16 +15,23 @@
 
 values:
   - name: Integrity
+    icon: key
     text: Transparent procurement, accurate reporting, conflict-of-interest controls and compliance.
   - name: Safety
+    icon: shield
     text: No schedule or commercial target overrides safe work practices.
   - name: Quality
+    icon: check
     text: Build to approved design and terms of reference, and document inspection, testing and acceptance.
   - name: Reliability
+    icon: gauge
     text: Maintain site availability through preventive maintenance and responsive corrective action.
   - name: Accountability
+    icon: clipboard
     text: Clear authorities, approvals, records, KPIs and audit trails.
   - name: Partnership
+    icon: share
     text: Work constructively with regulators, operators, landowners, authorities, suppliers and communities.
   - name: Future readiness
+    icon: tower
     text: Design passive infrastructure for reasonable expansion and co-location where technically feasible.
